@@ -7,6 +7,23 @@
 #define ZERO_PAGE_START ((volatile uint8_t*)0x0000)
 
 //  ============================================================ 
+//                             ASM
+//  ============================================================
+
+// creating interrupt 
+#define IRQ       __attribute__((interrupt))
+#define IRQ_NONR  __attribute__((interrupt_norecurse))
+
+// Clear Interrupt Disable
+#define CLI       __asm__ volatile("cli" ::: "memory")
+
+// Set Interrupt Disable
+#define SEI       __asm__ volatile("sei" ::: "memory")
+
+// Force Break
+#define BRK       __asm__ volatile("brk\n\tnop" ::: "memory")
+
+//  ============================================================ 
 //                             Stuff
 //  ============================================================ 
 

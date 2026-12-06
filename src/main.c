@@ -3,9 +3,12 @@
 #include "lib/stdnes.h"
 #include "lib/main.h"
 
+#include "mapper.h"
+
 //  ===================================================
 //                      zero page
 //  ===================================================
+
 uint16_t camera_x __attribute__((section(".zp.bss")));
 uint16_t camera_y __attribute__((section(".zp.bss")));
 uint8_t camera_scroll_x __attribute__((section(".zp.bss")));
@@ -17,7 +20,12 @@ uint16_t player_y __attribute__((section(".zp.bss")));
 uint8_t player_sub_x __attribute__((section(".zp.bss")));
 uint8_t player_sub_y __attribute__((section(".zp.bss")));
 
+int8_t player_y_speed __attribute__((section(".zp.bss")));
+int8_t player_x_speed __attribute__((section(".zp.bss")));
+
 //  ===================================================
+
+uint8_t grounded = 0;
 
 volatile uint8_t nmi_ready = 0;
 volatile uint8_t current_color = 0x2A;
@@ -105,6 +113,9 @@ void Reset(void) {
     ppu_wait_vblank_poll();
     ppu_wait_vblank_poll();
 
+    mmc3_init();
+    MMC3_IRQ_DISABLE = 0;
+
     ppu_clear_nametable();
     ppu_draw_test_tile();
 
@@ -120,6 +131,11 @@ void Reset(void) {
     player_y = 40;
     player_sub_x = 0;
     player_sub_y = 0;
+
+    player_y_speed = 0;
+    grounded = 0;
+
+    player_x_speed = 0;
 }
 
 NMI {
@@ -142,46 +158,110 @@ NMI {
     (void)PPU_STATUS;
     PPU_SCROLL = camera_x >> 2;
     PPU_SCROLL = camera_y >> 2;
-    PPU_CTRL = 0x80 | PPU_CTRL_NAMETABLE_0;
+    PPU_CTRL = 0x88 | PPU_CTRL_NAMETABLE_0;
     PPU_MASK = 0x18;
 
     nmi_ready = 1;
+    setup_mmc3_scanline_irq(79);
 }
 
-inline void player_move(void) {
+IRQ_NONR void irq(void) {
+    MMC3_IRQ_DISABLE = 0;
+
+    (void)PPU_STATUS; 
+    PPU_SCROLL++;
+    PPU_SCROLL++;
+}
+
+#define GRAVITY 1
+#define JUMP_SPEED 16
+#define X_SPEED 16
+#define FLOOR_Y 0xAA
+
+#define WALK_SPEED 4
+#define MAX_WALK_SPEED 4
+#define WALK_ACCEL 1
+#define WALK_FRICTION 1
+
+void player_move(void) {
     if (PRESS_RIGHT) {
-            player_sub_x += 2;
+        player_x_speed += WALK_ACCEL;
 
-            if (player_sub_x >= 4) {
-                player_x++;
-                player_sub_x -= 4;
-            }
+        if (player_x_speed > MAX_WALK_SPEED)
+            player_x_speed = MAX_WALK_SPEED;
+    }
+    else if (PRESS_LEFT) {
+        player_x_speed -= WALK_ACCEL;
+
+        if (player_x_speed < -MAX_WALK_SPEED)
+            player_x_speed = -MAX_WALK_SPEED;
+    }
+    else {
+        // Tarcie
+        if (player_x_speed > 0) {
+            player_x_speed -= WALK_FRICTION;
+
+            if (player_x_speed < 0)
+                player_x_speed = 0;
         }
-        else if (PRESS_LEFT) {
-            if (player_sub_x < 2) {
-                player_x--;
-                player_sub_x += 4;
-            }
+        else if (player_x_speed < 0) {
+            player_x_speed += WALK_FRICTION;
 
-            player_sub_x -= 2;
+            if (player_x_speed > 0)
+                player_x_speed = 0;
+        }
+    }
+
+    int8_t sub_x = (int8_t)player_sub_x + player_x_speed;
+
+    while (sub_x < 0) {
+        player_x--;
+        sub_x += 4;
+    }
+
+    while (sub_x >= 4) {
+        player_x++;
+        sub_x -= 4;
+    }
+
+    player_sub_x = (uint8_t)sub_x;
+
+    // SKOK
+    if (PRESSED_A && grounded) {
+        player_y_speed = JUMP_SPEED;
+        grounded = 0;
+    }
+
+    // RUCH PIONOWY
+    if (!grounded) {
+
+        player_y_speed -= GRAVITY;
+
+        if (player_y_speed < -8) player_y_speed = -8;
+        
+
+        int8_t sub_y = (int8_t)player_sub_y - player_y_speed;
+
+        while (sub_y < 0) {
+            player_y--;
+            sub_y += 4;
         }
 
-        if (PRESS_DOWN) {
-            player_sub_y += 2;
-
-            if (player_sub_y >= 4) {
-                player_y++;
-                player_sub_y -= 4;
-            }
+        while (sub_y >= 4) {
+            player_y++;
+            sub_y -= 4;
         }
-        else if (PRESS_UP) {
-            if (player_sub_y < 2) {
-                player_y--;
-                player_sub_y += 4;
-            }
 
-            player_sub_y -= 2;
-        }
+        player_sub_y = (uint8_t)sub_y;
+    }
+
+    // PODŁOGA
+    if (player_y >= FLOOR_Y) {
+        player_y = FLOOR_Y;
+        player_sub_y = 0;
+        player_y_speed = 0;
+        grounded = 1;
+    }
 }
 
 //  ===================================================
@@ -209,13 +289,14 @@ void title_update(void){
 void demo_update(void) {
     player_move();
 
-    if (PRESSED_A) {
-        current_color = 0x2B;
+        static uint8_t previous_grounded = 255;
+
+    if (grounded != previous_grounded) {
+
+        current_color = grounded ? 0x2B : 0x2A;
+
         update_palette = 1;
-    }
-    if (PRESSED_B) {
-        current_color = 0x2A;
-        update_palette = 1;
+        previous_grounded = grounded;
     }
 
     oam_clear();
@@ -229,15 +310,23 @@ void intro_update(void) {
 
 //  ===================================================
 
+// REMEMBER, sprites takes grahpics from second 4KB of CHR-ROM
+
+
 int main(void) {
     Reset();
+
+    // SEI;
+    // FRAME_COUNTER = 0x40;   
+    // APU_STATUS = 0x00;
+    // CLI;
 
     controller = 0;
     controller_prev = 0;
 
     PPU_CTRL = 0x80 | PPU_CTRL_NAMETABLE_0;
 
-    GAME_STATE = TITLE_STATE;
+    GAME_STATE = DEMO_STATE;
 
     while (1) {
         while (!nmi_ready);
