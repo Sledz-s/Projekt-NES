@@ -4,7 +4,7 @@
 
 volatile Palette current_palette;
 
-volatile PaletteFlag palette_flag = 0;
+volatile PaletteFlag palette_flag = PALETTE_FLAG_NONE;
 
 const Palette palette_default = {
     .colors = {

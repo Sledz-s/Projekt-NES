@@ -7,6 +7,8 @@
 
 #define PALETTE_SIZE 32
 
+#define PACKET_INDEX(index) ((index) * 4)
+
 #define WRITE_PALETTE \
     (void)PPU_STATUS; \
     PPU_ADDR = 0x3F;  \
