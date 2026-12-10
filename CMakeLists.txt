@@ -18,6 +18,7 @@ set(GAME_SOURCES
     src/lib/stdnes.c
     src/header.s
     src/mapper.c
+    src/palette.c
 )
 
 # ======================================================

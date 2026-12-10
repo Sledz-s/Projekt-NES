@@ -56,41 +56,43 @@ nmi:                                    ; @nmi
 	pha
 	tya
 	pha
-	ldx	#mos16hi(oam_buffer)
-	ldy	mos8(update_palette)
-	beq	.LBB0_2
+	ldy	#mos16hi(oam_buffer)
+	ldx	#0
+	stx	8195
+	sty	16404
+	ldy	mos8(palette_flag)
+	cpy	#1
+	bne	.LBB0_4
 ; %bb.1:
 	ldy	8194
 	ldy	#63
 	sty	8198
+	stx	8198
 	ldy	#0
-	sty	8198
-	lda	#15
+.LBB0_2:                                ; =>This Inner Loop Header: Depth=1
+	lda	mos8(current_palette),y
 	sta	8199
-	ldx	mos8(current_color)
-	stx	8199
-	ldx	#mos16hi(oam_buffer)
-	sta	8199
-	sta	8199
-	sty	mos8(update_palette)
-.LBB0_2:
+	iny
+	cpy	#32
+	bne	.LBB0_2
+; %bb.3:
 	ldy	#0
-	sty	8195
-	stx	16404
-	ldx	8194
-	sty	8197
-	sty	8197
-	ldx	#136
-	stx	8192
-	ldx	#24
-	stx	8193
-	ldx	#1
-	stx	mos8(nmi_ready)
-	sty	57344
-	ldx	#79
-	stx	49152
-	sty	49153
-	sty	57345
+	sty	mos8(palette_flag)
+.LBB0_4:
+	ldy	8194
+	stx	8197
+	stx	8197
+	ldy	#136
+	sty	8192
+	ldy	#24
+	sty	8193
+	ldy	#1
+	sty	mos8(nmi_ready)
+	stx	57344
+	ldy	#79
+	sty	49152
+	stx	49153
+	stx	57345
 	pla
 	tay
 	pla
@@ -216,11 +218,22 @@ main:                                   ; @main
 	stx	8198
 	ldx	#74
 	stx	8198
-	ldy	#1
-	sty	8199
+	ldx	#1
+	stx	8199
+	dex
+	lda	#15
+.LBB2_9:                                ; =>This Inner Loop Header: Depth=1
+	sta	mos8(current_palette),x
+	inx
+	cpx	#32
+	bne	.LBB2_9
+; %bb.10:
 	ldx	#42
-	stx	mos8(current_color)
-	sty	mos8(update_palette)
+	stx	mos8(current_palette+1)
+	ldx	#33
+	stx	mos8(current_palette+17)
+	ldx	#1
+	stx	mos8(palette_flag)
 	ldx	#128
 	stx	8192
 	ldx	#40
@@ -239,65 +252,65 @@ main:                                   ; @main
 	stx	__rc24
 	tax
 	stx	__rc28
-	jmp	.LBB2_92
-.LBB2_9:                                ;   in Loop: Header=BB2_92 Depth=1
+	jmp	.LBB2_94
+.LBB2_11:                               ;   in Loop: Header=BB2_94 Depth=1
 	ldx	__rc31
 	inx
-	txa
 	sec
+	txa
 	sbc	#5
 	ldy	__rc29
-	bvc	.LBB2_13
-; %bb.10:                               ;   in Loop: Header=BB2_92 Depth=1
-	stx	__rc2
-	eor	#128
-	jmp	.LBB2_14
-.LBB2_11:                               ;   in Loop: Header=BB2_92 Depth=1
-	dex
-	txa
-	sec
-	sbc	#252
 	bvc	.LBB2_15
-; %bb.12:                               ;   in Loop: Header=BB2_92 Depth=1
+; %bb.12:                               ;   in Loop: Header=BB2_94 Depth=1
 	stx	__rc2
 	eor	#128
 	jmp	.LBB2_16
-.LBB2_13:                               ;   in Loop: Header=BB2_92 Depth=1
+.LBB2_13:                               ;   in Loop: Header=BB2_94 Depth=1
+	dex
+	sec
+	txa
+	sbc	#252
+	bvc	.LBB2_17
+; %bb.14:                               ;   in Loop: Header=BB2_94 Depth=1
 	stx	__rc2
-.LBB2_14:                               ;   in Loop: Header=BB2_92 Depth=1
+	eor	#128
+	jmp	.LBB2_18
+.LBB2_15:                               ;   in Loop: Header=BB2_94 Depth=1
+	stx	__rc2
+.LBB2_16:                               ;   in Loop: Header=BB2_94 Depth=1
 	ldx	#4
 	cmp	#0
-	bpl	.LBB2_19
-	jmp	.LBB2_20
-.LBB2_15:                               ;   in Loop: Header=BB2_92 Depth=1
+	bpl	.LBB2_21
+	jmp	.LBB2_22
+.LBB2_17:                               ;   in Loop: Header=BB2_94 Depth=1
 	stx	__rc2
-.LBB2_16:                               ;   in Loop: Header=BB2_92 Depth=1
+.LBB2_18:                               ;   in Loop: Header=BB2_94 Depth=1
 	ldx	#252
 	cmp	#0
-	bmi	.LBB2_19
-	jmp	.LBB2_20
-.LBB2_17:                               ;   in Loop: Header=BB2_92 Depth=1
+	bmi	.LBB2_21
+	jmp	.LBB2_22
+.LBB2_19:                               ;   in Loop: Header=BB2_94 Depth=1
 	ldx	#0
 	stx	__rc2
 	lda	__rc31
-	bpl	.LBB2_20
-; %bb.18:                               ;   in Loop: Header=BB2_92 Depth=1
+	bpl	.LBB2_22
+; %bb.20:                               ;   in Loop: Header=BB2_94 Depth=1
 	ldx	__rc31
 	inx
-.LBB2_19:                               ;   in Loop: Header=BB2_92 Depth=1
+.LBB2_21:                               ;   in Loop: Header=BB2_94 Depth=1
 	stx	__rc2
-.LBB2_20:                               ;   in Loop: Header=BB2_92 Depth=1
+.LBB2_22:                               ;   in Loop: Header=BB2_94 Depth=1
 	clc
 	lda	__rc27
 	adc	__rc2
-	bpl	.LBB2_27
-; %bb.21:                               ;   in Loop: Header=BB2_92 Depth=1
+	bpl	.LBB2_29
+; %bb.23:                               ;   in Loop: Header=BB2_94 Depth=1
 	cmp	#253
 	sta	__rc3
-	bcs	.LBB2_23
-; %bb.22:                               ;   in Loop: Header=BB2_92 Depth=1
+	bcs	.LBB2_25
+; %bb.24:                               ;   in Loop: Header=BB2_94 Depth=1
 	lda	#252
-.LBB2_23:                               ;   in Loop: Header=BB2_92 Depth=1
+.LBB2_25:                               ;   in Loop: Header=BB2_94 Depth=1
 	clc
 	adc	#3
 	ldy	__rc3
@@ -308,13 +321,13 @@ main:                                   ; @main
 	lsr
 	eor	#255
 	sta	__rc3
-	bpl	.LBB2_25
-; %bb.24:                               ;   in Loop: Header=BB2_92 Depth=1
+	bpl	.LBB2_27
+; %bb.26:                               ;   in Loop: Header=BB2_94 Depth=1
 	ldx	#255
-	jmp	.LBB2_26
-.LBB2_25:                               ;   in Loop: Header=BB2_92 Depth=1
+	jmp	.LBB2_28
+.LBB2_27:                               ;   in Loop: Header=BB2_94 Depth=1
 	ldx	#0
-.LBB2_26:                               ;   in Loop: Header=BB2_92 Depth=1
+.LBB2_28:                               ;   in Loop: Header=BB2_94 Depth=1
 	stx	__rc4
 	clc
 	lda	__rc23
@@ -332,32 +345,32 @@ main:                                   ; @main
 	clc
 	adc	#4
 	ldy	__rc29
-.LBB2_27:                               ;   in Loop: Header=BB2_92 Depth=1
+.LBB2_29:                               ;   in Loop: Header=BB2_94 Depth=1
 	sec
 	sta	__rc6
 	sbc	#4
-	bvc	.LBB2_29
-; %bb.28:                               ;   in Loop: Header=BB2_92 Depth=1
+	bvc	.LBB2_31
+; %bb.30:                               ;   in Loop: Header=BB2_94 Depth=1
 	eor	#128
-.LBB2_29:                               ;   in Loop: Header=BB2_92 Depth=1
+.LBB2_31:                               ;   in Loop: Header=BB2_94 Depth=1
 	tax
-	bmi	.LBB2_35
-; %bb.30:                               ;   in Loop: Header=BB2_92 Depth=1
+	bmi	.LBB2_37
+; %bb.32:                               ;   in Loop: Header=BB2_94 Depth=1
 	sec
 	lda	__rc6
 	sbc	#7
 	sta	__rc3
 	ldx	#0
-	bcs	.LBB2_32
-; %bb.31:                               ;   in Loop: Header=BB2_92 Depth=1
+	bcs	.LBB2_34
+; %bb.33:                               ;   in Loop: Header=BB2_94 Depth=1
 	ldx	#1
-.LBB2_32:                               ;   in Loop: Header=BB2_92 Depth=1
+.LBB2_34:                               ;   in Loop: Header=BB2_94 Depth=1
 	lda	#0
 	cpx	#0
-	bne	.LBB2_34
-; %bb.33:                               ;   in Loop: Header=BB2_92 Depth=1
+	bne	.LBB2_36
+; %bb.35:                               ;   in Loop: Header=BB2_94 Depth=1
 	lda	__rc3
-.LBB2_34:                               ;   in Loop: Header=BB2_92 Depth=1
+.LBB2_36:                               ;   in Loop: Header=BB2_94 Depth=1
 	clc
 	adc	#3
 	sta	__rc3
@@ -383,57 +396,57 @@ main:                                   ; @main
 	sbc	__rc3
 	sta	__rc6
 	inc	__rc23
-	bne	.LBB2_35
-	jmp	.LBB2_102
-.LBB2_35:                               ;   in Loop: Header=BB2_92 Depth=1
+	bne	.LBB2_37
+	jmp	.LBB2_104
+.LBB2_37:                               ;   in Loop: Header=BB2_94 Depth=1
 	lda	__rc8
 	and	#1
-	beq	.LBB2_38
-; %bb.36:                               ;   in Loop: Header=BB2_92 Depth=1
+	beq	.LBB2_40
+; %bb.38:                               ;   in Loop: Header=BB2_94 Depth=1
 	lda	__rc30
 	and	#1
-	bne	.LBB2_38
-; %bb.37:                               ;   in Loop: Header=BB2_92 Depth=1
+	bne	.LBB2_40
+; %bb.39:                               ;   in Loop: Header=BB2_94 Depth=1
 	ldx	#15
 	stx	__rc3
 	lda	__rc28
-	beq	.LBB2_40
-	jmp	.LBB2_44
-.LBB2_38:                               ;   in Loop: Header=BB2_92 Depth=1
+	beq	.LBB2_42
+	jmp	.LBB2_46
+.LBB2_40:                               ;   in Loop: Header=BB2_94 Depth=1
 	lda	__rc28
-	beq	.LBB2_40
-; %bb.39:                               ;   in Loop: Header=BB2_92 Depth=1
+	beq	.LBB2_42
+; %bb.41:                               ;   in Loop: Header=BB2_94 Depth=1
 	sty	__rc3
 	bit	__set_v
 	lda	mos8(.Lmain_zp_stk)             ; 1-byte Folded Reload
-	jmp	.LBB2_62
-.LBB2_40:                               ;   in Loop: Header=BB2_92 Depth=1
+	jmp	.LBB2_64
+.LBB2_42:                               ;   in Loop: Header=BB2_94 Depth=1
 	dey
 	tya
 	sec
 	sbc	#248
-	bvc	.LBB2_42
-; %bb.41:                               ;   in Loop: Header=BB2_92 Depth=1
+	bvc	.LBB2_44
+; %bb.43:                               ;   in Loop: Header=BB2_94 Depth=1
 	eor	#128
-.LBB2_42:                               ;   in Loop: Header=BB2_92 Depth=1
+.LBB2_44:                               ;   in Loop: Header=BB2_94 Depth=1
 	sty	__rc3
 	tax
-	bpl	.LBB2_44
-; %bb.43:                               ;   in Loop: Header=BB2_92 Depth=1
+	bpl	.LBB2_46
+; %bb.45:                               ;   in Loop: Header=BB2_94 Depth=1
 	ldx	#248
 	stx	__rc3
-.LBB2_44:                               ;   in Loop: Header=BB2_92 Depth=1
+.LBB2_46:                               ;   in Loop: Header=BB2_94 Depth=1
 	ldx	mos8(.Lmain_zp_stk)             ; 1-byte Folded Reload
 	txa
 	sec
 	sbc	__rc3
-	bpl	.LBB2_51
-; %bb.45:                               ;   in Loop: Header=BB2_92 Depth=1
+	bpl	.LBB2_53
+; %bb.47:                               ;   in Loop: Header=BB2_94 Depth=1
 	cmp	#253
-	bcs	.LBB2_47
-; %bb.46:                               ;   in Loop: Header=BB2_92 Depth=1
+	bcs	.LBB2_49
+; %bb.48:                               ;   in Loop: Header=BB2_94 Depth=1
 	lda	#252
-.LBB2_47:                               ;   in Loop: Header=BB2_92 Depth=1
+.LBB2_49:                               ;   in Loop: Header=BB2_94 Depth=1
 	clc
 	adc	__rc3
 	clc
@@ -446,13 +459,13 @@ main:                                   ; @main
 	lsr
 	eor	#255
 	sta	__rc4
-	bpl	.LBB2_49
-; %bb.48:                               ;   in Loop: Header=BB2_92 Depth=1
+	bpl	.LBB2_51
+; %bb.50:                               ;   in Loop: Header=BB2_94 Depth=1
 	ldx	#255
-	jmp	.LBB2_50
-.LBB2_49:                               ;   in Loop: Header=BB2_92 Depth=1
+	jmp	.LBB2_52
+.LBB2_51:                               ;   in Loop: Header=BB2_94 Depth=1
 	ldx	#0
-.LBB2_50:                               ;   in Loop: Header=BB2_92 Depth=1
+.LBB2_52:                               ;   in Loop: Header=BB2_94 Depth=1
 	stx	__rc5
 	clc
 	lda	__rc22
@@ -471,33 +484,33 @@ main:                                   ; @main
 	adc	#4
 	sec
 	sbc	__rc3
-.LBB2_51:                               ;   in Loop: Header=BB2_92 Depth=1
-	tay
+.LBB2_53:                               ;   in Loop: Header=BB2_94 Depth=1
 	sec
+	tay
 	sbc	#4
-	bvc	.LBB2_53
-; %bb.52:                               ;   in Loop: Header=BB2_92 Depth=1
+	bvc	.LBB2_55
+; %bb.54:                               ;   in Loop: Header=BB2_94 Depth=1
 	eor	#128
-.LBB2_53:                               ;   in Loop: Header=BB2_92 Depth=1
+.LBB2_55:                               ;   in Loop: Header=BB2_94 Depth=1
 	clv
 	tax
-	bmi	.LBB2_61
-; %bb.54:                               ;   in Loop: Header=BB2_92 Depth=1
+	bmi	.LBB2_63
+; %bb.56:                               ;   in Loop: Header=BB2_94 Depth=1
 	sec
 	tya
 	sbc	#7
 	sta	__rc4
 	ldx	#0
-	bcs	.LBB2_56
-; %bb.55:                               ;   in Loop: Header=BB2_92 Depth=1
+	bcs	.LBB2_58
+; %bb.57:                               ;   in Loop: Header=BB2_94 Depth=1
 	ldx	#1
-.LBB2_56:                               ;   in Loop: Header=BB2_92 Depth=1
+.LBB2_58:                               ;   in Loop: Header=BB2_94 Depth=1
 	lda	#0
 	cpx	#0
-	bne	.LBB2_58
-; %bb.57:                               ;   in Loop: Header=BB2_92 Depth=1
+	bne	.LBB2_60
+; %bb.59:                               ;   in Loop: Header=BB2_94 Depth=1
 	lda	__rc4
-.LBB2_58:                               ;   in Loop: Header=BB2_92 Depth=1
+.LBB2_60:                               ;   in Loop: Header=BB2_94 Depth=1
 	clc
 	adc	#3
 	tax
@@ -511,11 +524,11 @@ main:                                   ; @main
 	lda	__rc25
 	adc	#0
 	inc	__rc22
-	bne	.LBB2_60
-; %bb.59:                               ;   in Loop: Header=BB2_92 Depth=1
+	bne	.LBB2_62
+; %bb.61:                               ;   in Loop: Header=BB2_94 Depth=1
 	clc
 	adc	#1
-.LBB2_60:                               ;   in Loop: Header=BB2_92 Depth=1
+.LBB2_62:                               ;   in Loop: Header=BB2_94 Depth=1
 	sta	__rc25
 	clc
 	tya
@@ -528,63 +541,65 @@ main:                                   ; @main
 	tya
 	sbc	__rc4
 	clv
-	jmp	.LBB2_62
-.LBB2_61:                               ;   in Loop: Header=BB2_92 Depth=1
+	jmp	.LBB2_64
+.LBB2_63:                               ;   in Loop: Header=BB2_94 Depth=1
 	tya
-.LBB2_62:                               ;   in Loop: Header=BB2_92 Depth=1
+.LBB2_64:                               ;   in Loop: Header=BB2_94 Depth=1
 	ldy	__rc25
-	bne	.LBB2_67
-; %bb.63:                               ;   in Loop: Header=BB2_92 Depth=1
+	bne	.LBB2_69
+; %bb.65:                               ;   in Loop: Header=BB2_94 Depth=1
 	ldx	__rc22
 	cpx	#170
-	bcc	.LBB2_65
-.LBB2_64:                               ;   in Loop: Header=BB2_92 Depth=1
+	bcc	.LBB2_67
+.LBB2_66:                               ;   in Loop: Header=BB2_94 Depth=1
 	ldx	#170
 	stx	__rc22
 	bit	__set_v
 	lda	#0
 	sta	__rc3
 	tay
-.LBB2_65:                               ;   in Loop: Header=BB2_92 Depth=1
-	bvc	.LBB2_68
-; %bb.66:                               ;   in Loop: Header=BB2_92 Depth=1
+.LBB2_67:                               ;   in Loop: Header=BB2_94 Depth=1
+	bvc	.LBB2_70
+; %bb.68:                               ;   in Loop: Header=BB2_94 Depth=1
 	ldx	#1
-	jmp	.LBB2_69
-.LBB2_67:                               ;   in Loop: Header=BB2_92 Depth=1
+	jmp	.LBB2_71
+.LBB2_69:                               ;   in Loop: Header=BB2_94 Depth=1
 	cpy	#0
-	bcs	.LBB2_64
-	jmp	.LBB2_65
-.LBB2_68:                               ;   in Loop: Header=BB2_92 Depth=1
+	bcs	.LBB2_66
+	jmp	.LBB2_67
+.LBB2_70:                               ;   in Loop: Header=BB2_94 Depth=1
 	ldx	#0
-.LBB2_69:                               ;   in Loop: Header=BB2_92 Depth=1
+.LBB2_71:                               ;   in Loop: Header=BB2_94 Depth=1
 	sty	__rc7
 	ldy	mos8(demo_update.previous_grounded)
 	stx	__rc4
 	cpy	__rc4
-	beq	.LBB2_73
-; %bb.70:                               ;   in Loop: Header=BB2_92 Depth=1
+	beq	.LBB2_75
+; %bb.72:                               ;   in Loop: Header=BB2_94 Depth=1
 	ldy	#43
-	bvs	.LBB2_72
-; %bb.71:                               ;   in Loop: Header=BB2_92 Depth=1
+	bvs	.LBB2_74
+; %bb.73:                               ;   in Loop: Header=BB2_94 Depth=1
 	ldy	#42
-.LBB2_72:                               ;   in Loop: Header=BB2_92 Depth=1
+.LBB2_74:                               ;   in Loop: Header=BB2_94 Depth=1
 	sty	mos8(current_color)
+	ldy	mos8(current_color)
+	sty	mos8(current_palette+1)
 	ldy	#1
-	sty	mos8(update_palette)
+	sty	mos8(palette_flag)
 	stx	mos8(demo_update.previous_grounded)
-.LBB2_73:                               ;   in Loop: Header=BB2_92 Depth=1
+.LBB2_75:                               ;   in Loop: Header=BB2_94 Depth=1
 	ldx	#1
-	bvs	.LBB2_75
-; %bb.74:                               ;   in Loop: Header=BB2_92 Depth=1
+	bvs	.LBB2_77
+; %bb.76:                               ;   in Loop: Header=BB2_94 Depth=1
 	ldx	#0
-.LBB2_75:                               ;   in Loop: Header=BB2_92 Depth=1
+.LBB2_77:                               ;   in Loop: Header=BB2_94 Depth=1
 	stx	__rc28
 	sta	mos8(.Lmain_zp_stk)             ; 1-byte Folded Spill
 	ldx	#64
 	lda	#0
 	ldy	#255
 	sty	__rc4
-.LBB2_76:                               ;   Parent Loop BB2_92 Depth=1
+.LBB2_78:                               ;   Parent Loop BB2_94 Depth=1
                                         ; =>  This Inner Loop Header: Depth=2
 	tay
 	sta	__rc5
@@ -594,70 +609,70 @@ main:                                   ; @main
 	clc
 	adc	#4
 	dex
-	bne	.LBB2_76
-; %bb.77:                               ;   in Loop: Header=BB2_92 Depth=1
+	bne	.LBB2_78
+; %bb.79:                               ;   in Loop: Header=BB2_94 Depth=1
 	ldx	#0
 	ldy	#0
 	sty	__rc9
 	sty	__rc5
 	ldy	__rc7
-.LBB2_78:                               ;   Parent Loop BB2_92 Depth=1
+.LBB2_80:                               ;   Parent Loop BB2_94 Depth=1
                                         ; =>  This Inner Loop Header: Depth=2
 	lda	__rc5
 	cmp	#64
-	bcc	.LBB2_79
-	jmp	.LBB2_91
-.LBB2_79:                               ;   in Loop: Header=BB2_78 Depth=2
-	clc
+	bcc	.LBB2_81
+	jmp	.LBB2_93
+.LBB2_81:                               ;   in Loop: Header=BB2_80 Depth=2
 	lda	__rc23
+	clc
 	adc	mos8(metasprite+3),x
 	sta	__rc10
 	lda	__rc24
 	adc	#0
 	sta	__rc12
-	lda	__rc22
 	clc
+	lda	__rc22
 	adc	mos8(metasprite),x
 	ldy	#1
-	bcs	.LBB2_81
-; %bb.80:                               ;   in Loop: Header=BB2_78 Depth=2
+	bcs	.LBB2_83
+; %bb.82:                               ;   in Loop: Header=BB2_80 Depth=2
 	ldy	#0
-.LBB2_81:                               ;   in Loop: Header=BB2_78 Depth=2
+.LBB2_83:                               ;   in Loop: Header=BB2_80 Depth=2
 	sty	__rc4
 	sta	__rc11
 	ldy	__rc12
 	cpy	#1
-	bne	.LBB2_83
-; %bb.82:                               ;   in Loop: Header=BB2_78 Depth=2
+	bne	.LBB2_85
+; %bb.84:                               ;   in Loop: Header=BB2_80 Depth=2
 	ldy	__rc10
 	cpy	#0
-	bcc	.LBB2_84
-	jmp	.LBB2_89
-.LBB2_83:                               ;   in Loop: Header=BB2_78 Depth=2
+	bcc	.LBB2_86
+	jmp	.LBB2_91
+.LBB2_85:                               ;   in Loop: Header=BB2_80 Depth=2
 	cpy	#1
-	bcc	.LBB2_84
-	jmp	.LBB2_89
-.LBB2_84:                               ;   in Loop: Header=BB2_78 Depth=2
+	bcc	.LBB2_86
+	jmp	.LBB2_91
+.LBB2_86:                               ;   in Loop: Header=BB2_80 Depth=2
 	lda	__rc7
 	ldy	__rc4
 	cpy	#1
 	adc	#0
 	ldy	__rc11
 	cmp	#0
-	bne	.LBB2_86
-; %bb.85:                               ;   in Loop: Header=BB2_78 Depth=2
+	bne	.LBB2_88
+; %bb.87:                               ;   in Loop: Header=BB2_80 Depth=2
 	cpy	#0
-	bne	.LBB2_86
-	jmp	.LBB2_89
-.LBB2_86:                               ;   in Loop: Header=BB2_78 Depth=2
+	bne	.LBB2_88
+	jmp	.LBB2_91
+.LBB2_88:                               ;   in Loop: Header=BB2_80 Depth=2
 	tay
-	beq	.LBB2_87
-	jmp	.LBB2_90
-.LBB2_87:                               ;   in Loop: Header=BB2_78 Depth=2
+	beq	.LBB2_89
+	jmp	.LBB2_92
+.LBB2_89:                               ;   in Loop: Header=BB2_80 Depth=2
 	ldy	__rc11
 	cpy	#241
-	bcs	.LBB2_89
-.LBB2_88:                               ;   in Loop: Header=BB2_78 Depth=2
+	bcs	.LBB2_91
+.LBB2_90:                               ;   in Loop: Header=BB2_80 Depth=2
 	ldy	__rc5
 	sty	__rc4
 	asl	__rc4
@@ -695,20 +710,20 @@ main:                                   ; @main
 	iny
 	sty	__rc9
 	sty	__rc5
-.LBB2_89:                               ;   in Loop: Header=BB2_78 Depth=2
+.LBB2_91:                               ;   in Loop: Header=BB2_80 Depth=2
 	ldy	__rc7
 	clc
 	txa
 	adc	#4
 	tax
 	cmp	#16
-	beq	.LBB2_91
-	jmp	.LBB2_78
-.LBB2_90:                               ;   in Loop: Header=BB2_78 Depth=2
+	beq	.LBB2_93
+	jmp	.LBB2_80
+.LBB2_92:                               ;   in Loop: Header=BB2_80 Depth=2
 	cmp	#0
-	bcs	.LBB2_89
-	jmp	.LBB2_88
-.LBB2_91:                               ;   in Loop: Header=BB2_92 Depth=1
+	bcs	.LBB2_91
+	jmp	.LBB2_90
+.LBB2_93:                               ;   in Loop: Header=BB2_94 Depth=1
 	ldx	__rc8
 	stx	__rc30
 	ldx	__rc2
@@ -716,25 +731,25 @@ main:                                   ; @main
 	ldx	__rc3
 	stx	__rc29
 	lda	__rc6
-.LBB2_92:                               ; =>This Loop Header: Depth=1
-                                        ;     Child Loop BB2_93 Depth 2
+.LBB2_94:                               ; =>This Loop Header: Depth=1
                                         ;     Child Loop BB2_95 Depth 2
-                                        ;     Child Loop BB2_76 Depth 2
+                                        ;     Child Loop BB2_97 Depth 2
                                         ;     Child Loop BB2_78 Depth 2
+                                        ;     Child Loop BB2_80 Depth 2
 	sty	__rc25
 	sta	__rc27
-.LBB2_93:                               ;   Parent Loop BB2_92 Depth=1
+.LBB2_95:                               ;   Parent Loop BB2_94 Depth=1
                                         ; =>  This Inner Loop Header: Depth=2
 	ldx	mos8(nmi_ready)
-	beq	.LBB2_93
-; %bb.94:                               ;   in Loop: Header=BB2_92 Depth=1
+	beq	.LBB2_95
+; %bb.96:                               ;   in Loop: Header=BB2_94 Depth=1
 	ldy	#0
 	sty	mos8(nmi_ready)
 	ldx	#1
 	stx	16406
 	sty	16406
 	tya
-.LBB2_95:                               ;   Parent Loop BB2_92 Depth=1
+.LBB2_97:                               ;   Parent Loop BB2_94 Depth=1
                                         ; =>  This Inner Loop Header: Depth=2
 	sta	__rc26
 	lda	16406
@@ -749,37 +764,37 @@ main:                                   ; @main
 	ora	__rc2
 	iny
 	cpy	#8
-	bne	.LBB2_95
-; %bb.96:                               ;   in Loop: Header=BB2_92 Depth=1
+	bne	.LBB2_97
+; %bb.98:                               ;   in Loop: Header=BB2_94 Depth=1
 	ldx	#0
 	stx	__rc21
 	sta	__rc8
 	tax
-	bpl	.LBB2_97
-	jmp	.LBB2_9
-.LBB2_97:                               ;   in Loop: Header=BB2_92 Depth=1
+	bpl	.LBB2_99
+	jmp	.LBB2_11
+.LBB2_99:                               ;   in Loop: Header=BB2_94 Depth=1
 	cmp	#64
 	ldy	__rc29
 	ldx	__rc31
-	bcc	.LBB2_98
-	jmp	.LBB2_11
-.LBB2_98:                               ;   in Loop: Header=BB2_92 Depth=1
-	txa
+	bcc	.LBB2_100
+	jmp	.LBB2_13
+.LBB2_100:                              ;   in Loop: Header=BB2_94 Depth=1
 	sec
+	txa
 	sbc	#1
-	bvc	.LBB2_100
-; %bb.99:                               ;   in Loop: Header=BB2_92 Depth=1
+	bvc	.LBB2_102
+; %bb.101:                              ;   in Loop: Header=BB2_94 Depth=1
 	eor	#128
-.LBB2_100:                              ;   in Loop: Header=BB2_92 Depth=1
+.LBB2_102:                              ;   in Loop: Header=BB2_94 Depth=1
 	cmp	#0
-	bpl	.LBB2_101
-	jmp	.LBB2_17
-.LBB2_101:                              ;   in Loop: Header=BB2_92 Depth=1
-	dex
+	bpl	.LBB2_103
 	jmp	.LBB2_19
-.LBB2_102:                              ;   in Loop: Header=BB2_92 Depth=1
+.LBB2_103:                              ;   in Loop: Header=BB2_94 Depth=1
+	dex
+	jmp	.LBB2_21
+.LBB2_104:                              ;   in Loop: Header=BB2_94 Depth=1
 	inc	__rc24
-	jmp	.LBB2_35
+	jmp	.LBB2_37
 .Lfunc_end2:
 	.size	main, .Lfunc_end2-main
                                         ; -- End function
@@ -908,12 +923,6 @@ current_color:
 	.byte	42                              ; 0x2a
 	.size	current_color, 1
 
-	.type	update_palette,@object          ; @update_palette
-	.section	.zp.bss,"aw",@nobits
-update_palette:
-	.byte	0                               ; 0x0
-	.size	update_palette, 1
-
 	.type	oam_buffer,@object              ; @oam_buffer
 	.section	.bss.oam_buffer,"aw",@nobits
 	.p2align	8, 0x0
@@ -963,6 +972,17 @@ chr_page_1:
 	.zero	4008
 	.size	chr_page_1, 4096
 
+	.type	palette_flag,@object            ; @palette_flag
+	.section	.zp.bss,"aw",@nobits
+palette_flag:
+	.byte	0                               ; 0x0
+	.size	palette_flag, 1
+
+	.type	current_palette,@object         ; @current_palette
+current_palette:
+	.zero	32
+	.size	current_palette, 32
+
 	.type	.Lzp_stack,@object              ; @zp_stack
 	.section	.zp.noinit,"aw",@nobits
 .Lzp_stack:
@@ -980,10 +1000,11 @@ chr_page_1:
 	.addrsig
 	.addrsig_sym nmi_ready
 	.addrsig_sym current_color
-	.addrsig_sym update_palette
 	.addrsig_sym oam_buffer
 	.addrsig_sym chr_page_0
 	.addrsig_sym chr_page_1
+	.addrsig_sym palette_flag
+	.addrsig_sym current_palette
 	.addrsig_sym .Lzp_stack
 	.section	.llvm_sympart,"",@llvm_sympart,unique,1
 	.ascii	"contingent"

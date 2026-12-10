@@ -4,6 +4,7 @@
 #include "lib/main.h"
 
 #include "mapper.h"
+#include "palette.h"
 
 //  ===================================================
 //                      zero page
@@ -29,7 +30,7 @@ uint8_t grounded = 0;
 
 volatile uint8_t nmi_ready = 0;
 volatile uint8_t current_color = 0x2A;
-volatile uint8_t update_palette = 0;
+
 
 uint8_t oam_used = 0;
 
@@ -119,8 +120,13 @@ void Reset(void) {
     ppu_clear_nametable();
     ppu_draw_test_tile();
 
-    current_color = 0x2A;
-    update_palette = 1;
+    // DEBUG
+    for(uint8_t i = 0; i < PALETTE_SIZE; i++) current_palette.colors[i] = 0x0F;
+
+    PALETTE_SET_COLOR(0x01, 0x2A);  // BG
+    PALETTE_SET_COLOR(0x11, 0x21);  // SPRITE
+    palette_flag = PALETTE_FLAG_UPDATE;
+
     // var reset
     camera_x = 0;
     camera_y = 0;
@@ -136,28 +142,20 @@ void Reset(void) {
     grounded = 0;
 
     player_x_speed = 0;
+
+    PPU_CTRL = 0x80 | PPU_CTRL_NAMETABLE_0;
 }
 
 NMI {
-    if (update_palette) {
-        (void)PPU_STATUS;
-        PPU_ADDR = 0x3F;
-        PPU_ADDR = 0x00;
-
-        PPU_DATA = 0x0F;
-        PPU_DATA = current_color; 
-        PPU_DATA = 0x0F;          
-        PPU_DATA = 0x0F;          
-
-        update_palette = 0;
-    }
-
     OAM_ADDR = 0;
     OAM_DMA = ((uint16_t)oam_buffer) >> 8;
- 
+
+    if (palette_flag == PALETTE_FLAG_UPDATE) palette_update();
+    
     (void)PPU_STATUS;
     PPU_SCROLL = camera_x >> 2;
     PPU_SCROLL = camera_y >> 2;
+
     PPU_CTRL = 0x88 | PPU_CTRL_NAMETABLE_0;
     PPU_MASK = 0x18;
 
@@ -266,7 +264,7 @@ void player_move(void) {
 
 //  ===================================================
 
-enum game_state_t {
+enum game_state_t: uint8_t {
     TITLE_STATE,
     INTRO_STATE,
     DEMO_STATE
@@ -295,7 +293,9 @@ void demo_update(void) {
 
         current_color = grounded ? 0x2B : 0x2A;
 
-        update_palette = 1;
+        PALETTE_SET_COLOR(0x01, current_color);
+
+        palette_flag = PALETTE_FLAG_UPDATE;
         previous_grounded = grounded;
     }
 
@@ -311,8 +311,6 @@ void intro_update(void) {
 //  ===================================================
 
 // REMEMBER, sprites takes grahpics from second 4KB of CHR-ROM
-
-
 int main(void) {
     Reset();
 
@@ -323,8 +321,6 @@ int main(void) {
 
     controller = 0;
     controller_prev = 0;
-
-    PPU_CTRL = 0x80 | PPU_CTRL_NAMETABLE_0;
 
     GAME_STATE = DEMO_STATE;
 
@@ -337,9 +333,6 @@ int main(void) {
         game_states[GAME_STATE]();
 
         controller_prev = controller;
-
-        // camera_x += camera_scroll_x;
-        // camera_y += camera_scroll_y;
     }
 
     return 0;
