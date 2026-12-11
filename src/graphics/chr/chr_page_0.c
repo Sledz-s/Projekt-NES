@@ -1,9 +1,7 @@
 #include <stdint.h>
 #include "chr.h"
 
-// CHR-ROM: 4 KB
-
-const uint8_t chr_page_0[CHR_PAGE_SIZE]
+const uint8_t chr_page_0[CHR_PAGE_SIZE_2K]
 __attribute__((used, section(".chr_rom.0"))) = {
     //tile 0
     [TILE_OFFSET(0)]        = 0x00,

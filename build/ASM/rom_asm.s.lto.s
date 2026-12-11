@@ -164,10 +164,10 @@ main:                                   ; @main
 	ldx	8194
 	bpl	.LBB2_2
 ; %bb.3:
-	lda	MMC3_bank_select
+	lda	mos8(MMC3_bank_select)
 	and	#127
-	sta	MMC3_bank_select
-	ldx	MMC3_bank_select
+	sta	mos8(MMC3_bank_select)
+	ldx	mos8(MMC3_bank_select)
 	stx	32768
 	ldx	#0
 	stx	40960
@@ -239,12 +239,19 @@ main:                                   ; @main
 	stx	mos8(current_palette+17)
 	ldx	#1
 	stx	mos8(palette_flag)
+	lda	mos8(MMC3_bank_select)
+	and	#248
+	ora	#2
+	sta	mos8(MMC3_bank_select)
+	ldx	mos8(MMC3_bank_select)
+	stx	32768
+	ldx	#0
+	stx	32769
 	ldx	#128
 	stx	8192
 	ldx	#40
 	stx	__rc22
 	ldx	#0
-	stx	__rc21
 	stx	__rc30
 	stx	__rc31
 	stx	__rc29
@@ -427,8 +434,8 @@ main:                                   ; @main
 	jmp	.LBB2_64
 .LBB2_42:                               ;   in Loop: Header=BB2_94 Depth=1
 	dey
-	tya
 	sec
+	tya
 	sbc	#248
 	bvc	.LBB2_44
 ; %bb.43:                               ;   in Loop: Header=BB2_94 Depth=1
@@ -441,9 +448,9 @@ main:                                   ; @main
 	ldx	#248
 	stx	__rc3
 .LBB2_46:                               ;   in Loop: Header=BB2_94 Depth=1
-	sec
 	ldx	mos8(.Lmain_zp_stk)             ; 1-byte Folded Reload
 	txa
+	sec
 	sbc	__rc3
 	bpl	.LBB2_53
 ; %bb.47:                               ;   in Loop: Header=BB2_94 Depth=1
@@ -743,36 +750,37 @@ main:                                   ; @main
                                         ;     Child Loop BB2_80 Depth 2
 	sty	__rc25
 	sta	__rc27
+	ldy	#0
 .LBB2_95:                               ;   Parent Loop BB2_94 Depth=1
                                         ; =>  This Inner Loop Header: Depth=2
 	ldx	mos8(nmi_ready)
 	beq	.LBB2_95
 ; %bb.96:                               ;   in Loop: Header=BB2_94 Depth=1
-	ldy	#0
-	sty	mos8(nmi_ready)
+	lda	#0
+	sta	mos8(nmi_ready)
 	ldx	#1
 	stx	16406
-	sty	16406
-	tya
+	tax
+	sta	16406
+	sty	__rc21
 .LBB2_97:                               ;   Parent Loop BB2_94 Depth=1
                                         ; =>  This Inner Loop Header: Depth=2
 	sta	__rc26
 	lda	16406
 	and	#1
-	sty	__rc2
+	stx	__rc20
+	stx	__rc2
 	ldx	__rc21
-	sty	__rc20
 	jsr	__ashlhi3
-	ldy	__rc20
 	sta	__rc2
 	lda	__rc26
 	ora	__rc2
-	iny
+	inc	__rc20
+	ldx	__rc20
+	ldy	__rc20
 	cpy	#8
 	bne	.LBB2_97
 ; %bb.98:                               ;   in Loop: Header=BB2_94 Depth=1
-	ldx	#0
-	stx	__rc21
 	sta	__rc8
 	tax
 	bpl	.LBB2_99
@@ -784,8 +792,8 @@ main:                                   ; @main
 	bcc	.LBB2_100
 	jmp	.LBB2_13
 .LBB2_100:                              ;   in Loop: Header=BB2_94 Depth=1
-	sec
 	txa
+	sec
 	sbc	#1
 	bvc	.LBB2_102
 ; %bb.101:                              ;   in Loop: Header=BB2_94 Depth=1
@@ -966,16 +974,16 @@ demo_update.previous_grounded:
 	.globl	chr_page_0
 chr_page_0:
 	.ascii	"\000\000\000\000\000\000\000\000\000\000\000\000\000\000\000\000\377\377\377\377\377\377\377\377\000\000\000\000\000\000\000\000\007\037?\177\177\377\377\377\000\000\000\000\000\000\000\000\377\377\377\177\177?\037\007\000\000\000\000\000\000\000\000\340\370\374\376\376\377\377\377\000\000\000\000\000\000\000\000\377\377\377\376\376\374\370\340"
-	.zero	4008
-	.size	chr_page_0, 4096
+	.zero	1960
+	.size	chr_page_0, 2048
 
 	.type	chr_page_1,@object              ; @chr_page_1
 	.section	.chr_rom.1,"a",@progbits
 	.globl	chr_page_1
 chr_page_1:
 	.ascii	"\000\000\000\000\000\000\000\000\000\000\000\000\000\000\000\000\377\377\377\377\377\377\377\377\000\000\000\000\000\000\000\000\007\037?\177\177\377\377\377\000\000\000\000\000\000\000\000\377\377\377\177\177?\037\007\000\000\000\000\000\000\000\000\340\370\374\376\376\377\377\377\000\000\000\000\000\000\000\000\377\377\377\376\376\374\370\340"
-	.zero	4008
-	.size	chr_page_1, 4096
+	.zero	1960
+	.size	chr_page_1, 2048
 
 	.type	mmc3_previous_bank,@object      ; @mmc3_previous_bank
 	.section	.bss.mmc3_previous_bank,"aw",@nobits
@@ -985,13 +993,12 @@ mmc3_previous_bank:
 	.size	mmc3_previous_bank, 1
 
 	.type	MMC3_bank_select,@object        ; @MMC3_bank_select
-	.section	.bss.MMC3_bank_select,"aw",@nobits
+	.section	.zp.bss,"aw",@nobits
 MMC3_bank_select:
 	.zero	1
 	.size	MMC3_bank_select, 1
 
 	.type	palette_flag,@object            ; @palette_flag
-	.section	.zp.bss,"aw",@nobits
 palette_flag:
 	.byte	0                               ; 0x0
 	.size	palette_flag, 1

@@ -5,6 +5,7 @@
 
 #include "mapper.h"
 #include "palette.h"
+#include "graphics/graphic.h"
 
 //  ===================================================
 //                      zero page
@@ -142,6 +143,8 @@ void Reset(void) {
     grounded = 0;
 
     player_x_speed = 0;
+
+    graphics_chr_set_bank_1k(0, 0);
 
     PPU_CTRL = 0x80 | PPU_CTRL_NAMETABLE_0;
 }
