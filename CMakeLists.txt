@@ -13,8 +13,10 @@ project(nes_llvm_project C ASM)
 
 set(GAME_SOURCES
     src/main.c
-    src/chr/chr_page_0.c
-    src/chr/chr_page_1.c
+    src/graphics/chr/chr_page_0.c
+    src/graphics/chr/chr_page_1.c
+    src/graphics/graphic.c
+    src/mapper.s
     src/lib/stdnes.c
     src/header.s
     src/mapper.c

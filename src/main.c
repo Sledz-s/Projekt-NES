@@ -156,8 +156,8 @@ NMI {
     PPU_SCROLL = camera_x >> 2;
     PPU_SCROLL = camera_y >> 2;
 
-    PPU_CTRL = 0x88 | PPU_CTRL_NAMETABLE_0;
-    PPU_MASK = 0x18;
+    PPU_CTRL = (0x88 | PPU_CTRL_NAMETABLE_0);
+    PPU_MASK = 0x1E;
 
     nmi_ready = 1;
     setup_mmc3_scanline_irq(79);

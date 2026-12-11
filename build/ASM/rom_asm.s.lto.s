@@ -84,7 +84,7 @@ nmi:                                    ; @nmi
 	stx	8197
 	ldy	#136
 	sty	8192
-	ldy	#24
+	ldy	#30
 	sty	8193
 	ldy	#1
 	sty	mos8(nmi_ready)
@@ -164,6 +164,11 @@ main:                                   ; @main
 	ldx	8194
 	bpl	.LBB2_2
 ; %bb.3:
+	lda	MMC3_bank_select
+	and	#127
+	sta	MMC3_bank_select
+	ldx	MMC3_bank_select
+	stx	32768
 	ldx	#0
 	stx	40960
 	ldy	#128
@@ -256,8 +261,8 @@ main:                                   ; @main
 .LBB2_11:                               ;   in Loop: Header=BB2_94 Depth=1
 	ldx	__rc31
 	inx
-	sec
 	txa
+	sec
 	sbc	#5
 	ldy	__rc29
 	bvc	.LBB2_15
@@ -267,8 +272,8 @@ main:                                   ; @main
 	jmp	.LBB2_16
 .LBB2_13:                               ;   in Loop: Header=BB2_94 Depth=1
 	dex
-	sec
 	txa
+	sec
 	sbc	#252
 	bvc	.LBB2_17
 ; %bb.14:                               ;   in Loop: Header=BB2_94 Depth=1
@@ -436,9 +441,9 @@ main:                                   ; @main
 	ldx	#248
 	stx	__rc3
 .LBB2_46:                               ;   in Loop: Header=BB2_94 Depth=1
+	sec
 	ldx	mos8(.Lmain_zp_stk)             ; 1-byte Folded Reload
 	txa
-	sec
 	sbc	__rc3
 	bpl	.LBB2_53
 ; %bb.47:                               ;   in Loop: Header=BB2_94 Depth=1
@@ -485,8 +490,8 @@ main:                                   ; @main
 	sec
 	sbc	__rc3
 .LBB2_53:                               ;   in Loop: Header=BB2_94 Depth=1
-	sec
 	tay
+	sec
 	sbc	#4
 	bvc	.LBB2_55
 ; %bb.54:                               ;   in Loop: Header=BB2_94 Depth=1
@@ -630,8 +635,8 @@ main:                                   ; @main
 	lda	__rc24
 	adc	#0
 	sta	__rc12
-	clc
 	lda	__rc22
+	clc
 	adc	mos8(metasprite),x
 	ldy	#1
 	bcs	.LBB2_83
@@ -972,6 +977,19 @@ chr_page_1:
 	.zero	4008
 	.size	chr_page_1, 4096
 
+	.type	mmc3_previous_bank,@object      ; @mmc3_previous_bank
+	.section	.bss.mmc3_previous_bank,"aw",@nobits
+	.globl	mmc3_previous_bank
+mmc3_previous_bank:
+	.byte	0                               ; 0x0
+	.size	mmc3_previous_bank, 1
+
+	.type	MMC3_bank_select,@object        ; @MMC3_bank_select
+	.section	.bss.MMC3_bank_select,"aw",@nobits
+MMC3_bank_select:
+	.zero	1
+	.size	MMC3_bank_select, 1
+
 	.type	palette_flag,@object            ; @palette_flag
 	.section	.zp.bss,"aw",@nobits
 palette_flag:
@@ -1003,6 +1021,7 @@ current_palette:
 	.addrsig_sym oam_buffer
 	.addrsig_sym chr_page_0
 	.addrsig_sym chr_page_1
+	.addrsig_sym MMC3_bank_select
 	.addrsig_sym palette_flag
 	.addrsig_sym current_palette
 	.addrsig_sym .Lzp_stack
