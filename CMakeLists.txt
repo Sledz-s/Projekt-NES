@@ -1,4 +1,3 @@
-
 cmake_minimum_required(VERSION 3.18)
 
 set(LLVM_MOS_PLATFORM nes-mmc3)
@@ -15,12 +14,15 @@ set(GAME_SOURCES
     src/main.c
     src/graphics/chr/chr_page_0.c
     src/graphics/chr/chr_page_1.c
+    src/graphics/tile/metatile.c
     src/graphics/graphic.c
     src/mapper.s
-    src/lib/stdnes.c
     src/header.s
     src/mapper.c
     src/palette.c
+    # biblioteki
+    src/lib/math.c
+    src/lib/stdnes.c
 )
 
 # ======================================================
