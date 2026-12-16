@@ -22,3 +22,38 @@ const int8_t sin_table[256] = {
      -90,  -88,  -85,  -83,  -81,  -78,  -76,  -73,  -71,  -68,  -65,  -63,  -60,  -57,  -54,  -51,
      -49,  -46,  -43,  -40,  -37,  -34,  -31,  -28,  -25,  -22,  -19,  -16,  -12,   -9,   -6,   -3
 };
+
+const uint8_t atan2_table[33] = {
+     0,  1,  3,  4,  5,  6,  8,  9, 10, 11, 12, 13, 15, 16, 17, 18,
+    19, 20, 21, 22, 23, 24, 25, 25, 26, 27, 28, 29, 29, 30, 31, 31,
+    32
+};
+
+
+uint8_t fast_atan2(int16_t dx, int16_t dy) {
+    uint8_t a, abs_dx, abs_dy;
+
+    if (dx == 0 && dy == 0) return 0;
+
+    uint16_t udx = (dx < 0) ? -dx : dx;
+    uint16_t udy = (dy < 0) ? -dy : dy;
+
+    while (udx > 255 || udy > 255) {
+        udx >>= 1;
+        udy >>= 1;
+    }
+
+    abs_dx = (uint8_t)udx;
+    abs_dy = (uint8_t)udy;
+
+    if (abs_dx >= abs_dy) {
+        a = atan2_table[((uint16_t)abs_dy << 5) / abs_dx];
+    } else {
+        a = 64 - atan2_table[((uint16_t)abs_dx << 5) / abs_dy];
+    }
+
+    if (dx >= 0 && dy >= 0) return a;
+    if (dx < 0  && dy >= 0) return 128 - a;
+    if (dx < 0  && dy < 0)  return 128 + a;
+    return (uint8_t)(256 - a);
+}
