@@ -1,4 +1,3 @@
-
 #!/usr/bin/bash
 
 set -e
@@ -11,7 +10,7 @@ cmake --build build --target rom.nes
 
 echo
 echo "=== GENERATE ASM ==="
-cmake --build build --target rom_asm
+python3 tool/GenerateASM.py
 
 echo
 echo "=== RUN MESEN ==="

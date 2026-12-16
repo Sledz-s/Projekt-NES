@@ -1,12 +1,12 @@
 #include <stdint.h>
 #include "rng.h"
 
-rng_state_t random __attribute__((section(".zp.bss")));
+volatile rng_state_t random __attribute__((section(".zp.bss")));
 
 
-void init_rand() {
+void init_rand(void) {
     // hardcoded for now
-    random.full = 0x050F;
+    random.full = 0xFFFF;
 }
 
 // Xorshift 16
@@ -23,8 +23,8 @@ void rng(void) {
         "sta %[lo] \n\t"
         "eor %[hi] \n\t"
         "sta %[hi] \n\t"
-        : [lo] "+Zp" (random.low),
-          [hi] "+Zp" (random.high)
+        : [lo] "+m" (random.low),
+          [hi] "+m" (random.high)
         :
         : "a"
     );

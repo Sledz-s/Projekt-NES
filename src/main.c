@@ -7,6 +7,10 @@
 #include "palette.h"
 #include "graphics/graphic.h"
 
+#include "lib/rng.h" 
+
+// #include "graphics/tile/metatile.h"
+
 //  ===================================================
 //                      zero page
 //  ===================================================
@@ -32,11 +36,7 @@ uint8_t grounded = 0;
 volatile uint8_t nmi_ready = 0;
 volatile uint8_t current_color = 0x2A;
 
-
 uint8_t oam_used = 0;
-
-uint8_t controller;
-uint8_t controller_prev;
 
 uint8_t oam_buffer[256] __attribute__((aligned(256)));
 sprite_data_t *oam = (sprite_data_t *)oam_buffer;
@@ -146,14 +146,22 @@ void Reset(void) {
 
     graphics_chr_set_bank_1k(0, 0);
 
+    init_rand();
+
     PPU_CTRL = 0x80 | PPU_CTRL_NAMETABLE_0;
 }
 
 NMI {
+    // Skip if not ready
+    if (nmi_ready) {
     OAM_ADDR = 0;
     OAM_DMA = ((uint16_t)oam_buffer) >> 8;
 
-    if (palette_flag == PALETTE_FLAG_UPDATE) palette_update();
+    if (palette_flag == PALETTE_FLAG_UPDATE) {
+        palette_update();
+    } else if (palette_flag == PALETTE_FLAG_ONLY_BG) {
+        bg_palette_update();
+    }
     
     (void)PPU_STATUS;
     PPU_SCROLL = camera_x >> 2;
@@ -161,9 +169,10 @@ NMI {
 
     PPU_CTRL = (0x88 | PPU_CTRL_NAMETABLE_0);
     PPU_MASK = 0x1E;
-
-    nmi_ready = 1;
-    setup_mmc3_scanline_irq(79);
+    
+    nmi_ready = 0;
+    // setup_mmc3_scanline_irq(79);
+    }
 }
 
 IRQ_NONR void irq(void) {
@@ -254,7 +263,7 @@ void player_move(void) {
         }
 
         player_sub_y = (uint8_t)sub_y;
-    }
+    }   
 
     // PODŁOGA
     if (player_y >= FLOOR_Y) {
@@ -298,7 +307,7 @@ void demo_update(void) {
 
         PALETTE_SET_COLOR(0x01, current_color);
 
-        palette_flag = PALETTE_FLAG_UPDATE;
+        palette_flag = PALETTE_FLAG_ONLY_BG;
         previous_grounded = grounded;
     }
 
@@ -321,21 +330,23 @@ int main(void) {
     // FRAME_COUNTER = 0x40;   
     // APU_STATUS = 0x00;
     // CLI;
-
+    
     controller = 0;
     controller_prev = 0;
 
     GAME_STATE = DEMO_STATE;
 
     while (1) {
-        while (!nmi_ready);
-        nmi_ready = 0;
+        while (nmi_ready);
 
-        controller = read_controller_1();
+        rng();
 
+        read_controller_1();
         game_states[GAME_STATE]();
-
         controller_prev = controller;
+
+        // frame is ready
+        nmi_ready = 1;
     }
 
     return 0;

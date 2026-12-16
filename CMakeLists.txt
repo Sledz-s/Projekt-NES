@@ -1,5 +1,7 @@
 cmake_minimum_required(VERSION 3.18)
 
+set(CMAKE_EXPORT_COMPILE_COMMANDS ON)
+
 set(LLVM_MOS_PLATFORM nes-mmc3)
 
 find_package(llvm-mos-sdk REQUIRED)
@@ -23,6 +25,7 @@ set(GAME_SOURCES
     # biblioteki
     src/lib/math.c
     src/lib/stdnes.c
+    src/lib/rng.c
 )
 
 # ======================================================
@@ -59,15 +62,3 @@ target_link_options(rom.nes PRIVATE
 # ASSEMBLY
 # ======================================================
 
-add_executable(rom_asm EXCLUDE_FROM_ALL ${GAME_SOURCES})
-
-configure_nes_target(rom_asm)
-
-target_link_options(rom_asm PRIVATE
-    -Wl,--lto-emit-asm
-)
-
-set_target_properties(rom_asm PROPERTIES
-    RUNTIME_OUTPUT_DIRECTORY "${CMAKE_CURRENT_BINARY_DIR}/ASM"
-    SUFFIX ".s"
-)

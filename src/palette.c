@@ -34,6 +34,18 @@ void palette_update(void) {
     palette_flag = PALETTE_FLAG_NONE;
 }
 
+void spr_palette_update(void) {
+    WRITE_SPR_PALETTE
+    for(uint8_t i = 0; i < PALETTE_SIZE_HALF; i++)PPU_DATA = current_palette.colors[i];
+    palette_flag = PALETTE_FLAG_NONE;
+}
+
+void bg_palette_update(void) {
+    WRITE_PALETTE
+    for(uint8_t i = 0; i < PALETTE_SIZE_HALF; i++)PPU_DATA = current_palette.colors[i];
+    palette_flag = PALETTE_FLAG_NONE;
+}
+
 // use it on your own risk like in ASM
 void palette_set_color_packet(uint8_t index, uint8_t *packet) {
     current_palette.colors[index] = *packet;

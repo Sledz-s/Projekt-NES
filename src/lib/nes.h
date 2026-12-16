@@ -2,6 +2,7 @@
 #define NES_H
 
 #include <stdint.h>
+#include "stdnes.h"
 
 // Zero Page
 #define ZERO_PAGE_START ((volatile uint8_t*)0x0000)
@@ -115,16 +116,11 @@ typedef struct {
 //                             APU
 //  ============================================================
 
-#define CONTROLLER_STROBE  (*(volatile uint8_t*)0x4016)
-
-/* @brief Player 1 controller port */
-#define JOY1 (*(volatile uint8_t*)0x4016)
+#define CONTROLLER_STROBE (*(volatile uint8_t*)0x4016)
+#define JOY1              (*(volatile uint8_t*)0x4016)
 
 /* @brief Player 2 controller port */
 #define JOY2 (*(volatile uint8_t*)0x4017)
-
-extern uint8_t controller;
-extern uint8_t controller_prev;
 
 #define BUTTON_A       0x01
 #define BUTTON_B       0x02

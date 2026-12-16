@@ -1,13 +1,11 @@
 #ifndef STDNES_H
 #define STDNES_H
 
-#include "nes.h"
 #include <stdint.h>
 
+extern volatile uint8_t controller;
+extern volatile uint8_t controller_prev;
 
-/* @brief Read and store controller output 
- * @return Bitmask of pressed buttons.
-*/
-uint8_t read_controller_1(void);
+void read_controller_1(void);
 
 #endif
