@@ -1,5 +1,7 @@
-#include <stdint.h>
 #include <nes.h>
+
+#include <nestype.h>
+
 #include "lib/stdnes.h"
 #include "main.h"
 
@@ -14,30 +16,30 @@
 //                      zero page
 //  ===================================================
 
-uint16_t camera_x __attribute__((section(".zp.bss")));
-uint16_t camera_y __attribute__((section(".zp.bss")));
-uint8_t camera_scroll_x __attribute__((section(".zp.bss")));
-uint8_t camera_scroll_y __attribute__((section(".zp.bss")));
+u16 camera_x       zeropage;
+u16 camera_y       zeropage;
+u8 camera_scroll_x zeropage;
+u8 camera_scroll_y zeropage;
 
-uint16_t player_x __attribute__((section(".zp.bss")));
-uint16_t player_y __attribute__((section(".zp.bss")));
+u16 player_x       zeropage;
+u16 player_y       zeropage;
 
-uint8_t player_sub_x __attribute__((section(".zp.bss")));
-uint8_t player_sub_y __attribute__((section(".zp.bss")));
+u8 player_sub_x    zeropage;
+u8 player_sub_y    zeropage;
 
-int8_t player_y_speed __attribute__((section(".zp.bss")));
-int8_t player_x_speed __attribute__((section(".zp.bss")));
+i8 player_y_speed  zeropage;
+i8 player_x_speed  zeropage;
 
 //  ===================================================
 
-uint8_t grounded = 0;
+u8 grounded = 0;
 
-volatile uint8_t nmi_ready = 0;
-volatile uint8_t current_color = 0x2A;
+volatile u8 nmi_ready = 0;
+volatile u8 current_color = 0x2A;
 
-uint8_t oam_used = 0;
+u8 oam_used = 0;
 
-uint8_t oam_buffer[256] __attribute__((aligned(256)));
+u8 oam_buffer[256] __attribute__((aligned(256)));
 sprite_data_t *oam = (sprite_data_t *)oam_buffer;
 
 const sprite_data_t metasprite[] = {
@@ -47,7 +49,7 @@ const sprite_data_t metasprite[] = {
     {.x=8, .y=8, .attribute=0, .tile_ID=0x05}
 };
 
-void draw_metasprite(uint16_t x, uint16_t y, const sprite_data_t *parts, uint8_t count) {
+void draw_metasprite(u16 x, u16 y, const sprite_data_t *parts, u8 count) {
     const sprite_data_t *part = parts;
 
     while (count--) {
@@ -55,16 +57,16 @@ void draw_metasprite(uint16_t x, uint16_t y, const sprite_data_t *parts, uint8_t
         if (oam_used >= 64)
             return;
 
-        uint16_t sprite_x = x + part->x;
-        uint16_t sprite_y = y + part->y;
+        u16 sprite_x = x + part->x;
+        u16 sprite_y = y + part->y;
 
         if (sprite_x <= 255 && sprite_y >= 1 && sprite_y <= 240) {
             sprite_data_t *dst = &oam[oam_used];
 
-            dst->y = (uint8_t)(sprite_y - 1);
+            dst->y = (u8)(sprite_y - 1);
             dst->tile_ID = part->tile_ID;
             dst->attribute = part->attribute;
-            dst->x = (uint8_t)sprite_x;
+            dst->x = (u8)sprite_x;
 
             oam_used++;
         }
@@ -82,19 +84,19 @@ inline void ppu_wait_vblank_poll(void) {
 
 void ppu_clear_nametable(void) {
     ppu_set_address(0x2000);
-    for (uint16_t i = 0; i < 1024; i++) {
+    for (u16 i = 0; i < 1024; i++) {
         PPU_DATA = 0;
     }
 }
 
 void ppu_draw_test_tile(void) {
-    uint16_t address = 0x2000 + TILE_Y * 32 + TILE_X;
+    u16 address = 0x2000 + TILE_Y * 32 + TILE_X;
     ppu_set_address(address);
     PPU_DATA = 1;
 }
 
 void oam_clear(void) {
-    for (uint8_t i = 0; i < 64; i++) {
+    for (u8 i = 0; i < 64; i++) {
         oam[i].y = 0xFF;
     }
 }
@@ -115,7 +117,7 @@ void Reset(void) {
     load_screen();
 
     // DEBUG
-    for(uint8_t i = 0; i < PALETTE_SIZE; i++) current_palette.colors[i] = palette_default.colors[i];
+    for(u8 i = 0; i < PALETTE_SIZE; i++) current_palette.colors[i] = palette_default.colors[i];
 
     PALETTE_SET_COLOR(0x01, 0x2A);  // BG
     PALETTE_SET_COLOR(0x0F, 0x0F);  // BG
@@ -151,7 +153,7 @@ NMI {
     // Skip if not ready
     if (nmi_ready) {
     OAM_ADDR = 0;
-    OAM_DMA = ((uint16_t)oam_buffer) >> 8;
+    OAM_DMA = ((u16)oam_buffer) >> 8;
 
     if (palette_flag.update_bg)   bg_palette_update();
     if (palette_flag.update_spr)  spr_palette_update();
@@ -218,7 +220,7 @@ void player_move(void) {
         }
     }
 
-    int8_t sub_x = (int8_t)player_sub_x + player_x_speed;
+    i8 sub_x = (i8)player_sub_x + player_x_speed;
 
     while (sub_x < 0) {
         player_x--;
@@ -230,7 +232,7 @@ void player_move(void) {
         sub_x -= 4;
     }
 
-    player_sub_x = (uint8_t)sub_x;
+    player_sub_x = (u8)sub_x;
 
     // SKOK
     if (PRESSED_A && grounded) {
@@ -246,7 +248,7 @@ void player_move(void) {
         if (player_y_speed < -8) player_y_speed = -8;
         
 
-        int8_t sub_y = (int8_t)player_sub_y - player_y_speed;
+        i8 sub_y = (i8)player_sub_y - player_y_speed;
 
         while (sub_y < 0) {
             player_y--;
@@ -258,7 +260,7 @@ void player_move(void) {
             sub_y -= 4;
         }
 
-        player_sub_y = (uint8_t)sub_y;
+        player_sub_y = (u8)sub_y;
     }   
 
     // PODŁOGA
@@ -272,7 +274,7 @@ void player_move(void) {
 
 //  ===================================================
 
-enum game_state_t: uint8_t {
+enum game_state_t: u8 {
     TITLE_STATE,
     INTRO_STATE,
     DEMO_STATE
@@ -295,7 +297,7 @@ void title_update(void){
 void demo_update(void) {
     player_move();
 
-        static uint8_t previous_grounded = 255;
+        static u8 previous_grounded = 255;
 
     if (grounded != previous_grounded) {
 

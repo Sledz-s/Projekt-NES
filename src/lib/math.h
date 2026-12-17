@@ -5,15 +5,15 @@
 #ifndef MATH_LIB_H
 #define MATH_LIB_H
 
-#include <stdint.h>
+#include <nestype.h> 
 
-extern const int8_t sin_table[256];
+extern const i8 sin_table[256];
 
-extern const uint8_t atan2_table[33];
+extern const u8 atan2_table[33];
 
-uint8_t fast_atan2(int16_t dx, int16_t dy);
+u8 fast_atan2(i16 dx, i16 dy);
 
-#define FAST_SIN(angle) (sin_table[(uint8_t)(angle)])
-#define FAST_COS(angle) (sin_table[(uint8_t)((angle) + 64)])
+#define FAST_SIN(angle) (sin_table[(u8)(angle)])
+#define FAST_COS(angle) (sin_table[(u8)((angle) + 64)])
 
 #endif

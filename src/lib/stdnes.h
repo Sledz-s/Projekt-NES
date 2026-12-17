@@ -2,14 +2,14 @@
 #define STDNES_H
 
 #include "nes.h"
-#include <stdint.h>
+#include <nestype.h>
 
-extern volatile uint8_t controller;
-extern volatile uint8_t controller_prev;
+extern volatile u8 controller;
+extern volatile u8 controller_prev;
 
-static inline void ppu_set_address(uint16_t address) {
-    PPU_ADDR = (uint8_t)(address >> 8);
-    PPU_ADDR = (uint8_t)address;
+static inline void ppu_set_address(u16 address) {
+    PPU_ADDR = (u8)(address >> 8);
+    PPU_ADDR = (u8)address;
 }
 
 void read_controller_1(void);

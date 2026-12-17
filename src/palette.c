@@ -1,6 +1,7 @@
-#include <stdint.h>
 #include <nes.h>
 #include "palette.h"
+
+#include <nestype.h>
 
 volatile Palette current_palette;
 
@@ -23,20 +24,20 @@ const Palette palette_default = {
 volatile PaletteFlag palette_flag;
 
 void palette_load(const Palette *palette) {
-    for(uint8_t i = 0; i < PALETTE_SIZE; i++){
+    for(u8 i = 0; i < PALETTE_SIZE; i++){
         current_palette.colors[i] = palette->colors[i];
     }
 }
 
 void palette_update(void) {
     WRITE_PALETTE
-    for(uint8_t i = 0; i < PALETTE_SIZE; i++) PPU_DATA = current_palette.colors[i];
+    for(u8 i = 0; i < PALETTE_SIZE; i++) PPU_DATA = current_palette.colors[i];
 }
 
 void spr_palette_update(void) {
     WRITE_SPR_PALETTE
 
-    for (uint8_t i = 0; i < PALETTE_SIZE_HALF; i++) {
+    for (u8 i = 0; i < PALETTE_SIZE_HALF; i++) {
         PPU_DATA = current_palette.colors[i + 16];
     }
 
@@ -45,19 +46,19 @@ void spr_palette_update(void) {
 
 void bg_palette_update(void) {
     WRITE_PALETTE
-    for(uint8_t i = 0; i < PALETTE_SIZE_HALF; i++) PPU_DATA = current_palette.colors[i];
+    for(u8 i = 0; i < PALETTE_SIZE_HALF; i++) PPU_DATA = current_palette.colors[i];
     palette_flag.flags &= ~PALETTE_UPDATE_BG;
 }
 
 // use it on your own risk like in ASM
-void palette_set_color_packet(uint8_t index, uint8_t *packet) {
+void palette_set_color_packet(u8 index, u8 *packet) {
     current_palette.colors[index] = *packet;
     current_palette.colors[index + 1] = *(packet + 1);
     current_palette.colors[index + 2] = *(packet + 2);
     current_palette.colors[index + 3] = *(packet + 3);
 }
 
-uint8_t palette_get_color(uint8_t index) {
+u8 palette_get_color(u8 index) {
     return current_palette.colors[index];
 }
 

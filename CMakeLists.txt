@@ -35,6 +35,7 @@ set(GAME_SOURCES
 function(configure_nes_target TARGET_NAME)
     target_include_directories(${TARGET_NAME} PRIVATE
         ${CMAKE_CURRENT_SOURCE_DIR}
+        ${CMAKE_CURRENT_SOURCE_DIR}/src/lib
     )
 
     target_compile_options(${TARGET_NAME} PRIVATE

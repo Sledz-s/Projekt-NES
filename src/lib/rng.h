@@ -1,13 +1,13 @@
 #ifndef RNG_H
 #define RNG_H
 
-#include <stdint.h>
+#include <nestype.h>
 
 typedef union {
-    uint16_t full;
+    u16 full;
     struct {
-        uint8_t low;
-        uint8_t high; 
+        u8 low;
+        u8 high; 
     };
 } rng_state_t;
 

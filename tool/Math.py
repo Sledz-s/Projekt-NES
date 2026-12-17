@@ -6,8 +6,8 @@ GEN_TEXT =  "// Plik wygenerowany automatycznie. Nie edytuj go ręcznie.\n" \
             "// Generated automatically. Do not edit manually.\n" \
             "// sl3DZ 2026-2027\n\n"
 
-ATAN2_NAME  =   "const uint8_t atan2_table[33]"
-SIN_NAME    =   "const int8_t sin_table[256]"
+ATAN2_NAME  =   "const u8 atan2_table[33]"
+SIN_NAME    =   "const i8 sin_table[256]"
 
 def generate_sin_table() -> str:
     TABLE_SIZE = 256
@@ -49,40 +49,42 @@ def generate_atan2() -> str:
     return table_content
 
 ATAN2_FUNC = """
-uint8_t fast_atan2(int16_t dx, int16_t dy) {
-    uint8_t a, abs_dx, abs_dy;
+u8 fast_atan2(i16 dx, i16 dy) {
+    u8 a, abs_dx, abs_dy;
 
     if (dx == 0 && dy == 0) return 0;
 
-    uint16_t udx = (dx < 0) ? -dx : dx;
-    uint16_t udy = (dy < 0) ? -dy : dy;
+    u16 udx = (dx < 0) ? -dx : dx;
+    u16 udy = (dy < 0) ? -dy : dy;
 
     while (udx > 255 || udy > 255) {
         udx >>= 1;
         udy >>= 1;
     }
 
-    abs_dx = (uint8_t)udx;
-    abs_dy = (uint8_t)udy;
+    abs_dx = (u8)udx;
+    abs_dy = (u8)udy;
 
     if (abs_dx >= abs_dy) {
-        a = atan2_table[((uint16_t)abs_dy << 5) / abs_dx];
+        a = atan2_table[((u16)abs_dy << 5) / abs_dx];
     } else {
-        a = 64 - atan2_table[((uint16_t)abs_dx << 5) / abs_dy];
+        a = 64 - atan2_table[((u16)abs_dx << 5) / abs_dy];
     }
 
     if (dx >= 0 && dy >= 0) return a;
     if (dx < 0  && dy >= 0) return 128 - a;
     if (dx < 0  && dy < 0)  return 128 + a;
-    return (uint8_t)(256 - a);
+    return (u8)(256 - a);
 }"""
 
 def generate_math_lib() -> None:
 
+    header = '<nestype.h>'
+
     # math.c
     with open("src/lib/math.c", "w", encoding="utf-8") as f:
         f.write(GEN_TEXT)
-        f.write("#include <stdint.h>\n\n")
+        f.write(f"#include {header} \n\n")
 
         # content
         f.write(generate_sin_table())
@@ -95,14 +97,14 @@ def generate_math_lib() -> None:
     with open("src/lib/math.h", "w", encoding="utf-8") as f:
         f.write(GEN_TEXT)
         f.write("#ifndef MATH_LIB_H\n#define MATH_LIB_H\n\n")
-        f.write("#include <stdint.h>\n\n")
+        f.write(f"#include {header} \n\n")
         f.write(f"extern {SIN_NAME};\n\n")
         f.write(f"extern {ATAN2_NAME};\n\n")
 
-        f.write("uint8_t fast_atan2(int16_t dx, int16_t dy);\n\n")
+        f.write("u8 fast_atan2(i16 dx, i16 dy);\n\n")
 
-        f.write("#define FAST_SIN(angle) (sin_table[(uint8_t)(angle)])\n")
-        f.write("#define FAST_COS(angle) (sin_table[(uint8_t)((angle) + 64)])\n\n")
+        f.write("#define FAST_SIN(angle) (sin_table[(u8)(angle)])\n")
+        f.write("#define FAST_COS(angle) (sin_table[(u8)((angle) + 64)])\n\n")
         f.write("#endif\n")
 
 if __name__ == "__main__":

@@ -1,6 +1,6 @@
 #include "tile.h"
 #include "metatile.h"
-#include "../../lib/nes.h"
+#include <nestype.h>
 #include "../../lib/stdnes.h"
 #include <stdint.h>
 
@@ -17,7 +17,7 @@ const metatile_properties_t metatile_properties[] = {
     {0}
 };
 
-const uint8_t DEBUG_map[] = {
+const u8 DEBUG_map[] = {
     0x00, 0x00, 0x00, 0x00,
     0x00, 0x01, 0x02, 0x00,
     0x00, 0x02, 0x01, 0x00,
@@ -31,19 +31,19 @@ const uint8_t DEBUG_map[] = {
 void load_screen(void) {
     (void)PPU_STATUS;
 
-    uint8_t map_index = 0;
-    uint8_t map_ended = 0;
+    u8 map_index = 0;
+    u8 map_ended = 0;
 
-    uint8_t x;
-    uint8_t y;
+    u8 x;
+    u8 y;
 
-    uint8_t row[MAP_WIDTH];
+    u8 row[MAP_WIDTH];
 
     for (y = 0; y < MAP_HEIGHT; y++) {
 
         // Odczyt identyfikatorów wiersza
         for (x = 0; x < MAP_WIDTH; x++) {
-            uint8_t id = 0;
+            u8 id = 0;
 
             if (!map_ended) {
                 id = DEBUG_map[map_index];
@@ -60,7 +60,7 @@ void load_screen(void) {
         }
 
         // Górna połowa
-        ppu_set_address(0x2000 + (uint16_t)y * 64);
+        ppu_set_address(0x2000 + (u16)y * 64);
 
         const metatile_graphics_t *graphics;
 
@@ -72,7 +72,7 @@ void load_screen(void) {
         }
 
         // Dolna połowa
-        ppu_set_address(0x2020 + (uint16_t)y * 64);
+        ppu_set_address(0x2020 + (u16)y * 64);
 
         for (x = 0; x < MAP_WIDTH; x++) {
             graphics = &metatile_graphics[row[x]];

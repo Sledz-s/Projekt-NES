@@ -1,6 +1,8 @@
 #ifndef CHR_H
 #define CHR_H
 
+#include <nestype.h>
+
 #define TILE_SIZE 16
 #define TILE_OFFSET(index) ((index) * TILE_SIZE)
 
@@ -10,7 +12,7 @@
 
 #define CHR_TILES_PER_PAGE  256
 
-extern const uint8_t chr_page_0[CHR_PAGE_SIZE_2K];
-extern const uint8_t chr_page_1[CHR_PAGE_SIZE_2K];
+extern const u8 chr_page_0[CHR_PAGE_SIZE_2K];
+extern const u8 chr_page_1[CHR_PAGE_SIZE_2K];
 
 #endif

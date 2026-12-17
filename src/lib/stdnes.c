@@ -1,9 +1,10 @@
 #include "stdnes.h"
 #include "nes.h"
-#include <stdint.h>
 
-volatile uint8_t controller;
-volatile uint8_t controller_prev;
+#include <nestype.h>
+
+volatile u8 controller;
+volatile u8 controller_prev;
 
 // DPCM can corrupt this. REMEMBER
 void read_controller_1(void) {
@@ -12,9 +13,9 @@ void read_controller_1(void) {
     CONTROLLER_STROBE = 1;
     CONTROLLER_STROBE = 0;
 
-    uint8_t mask = 1;
+    u8 mask = 1;
 
-    for (uint8_t i = 0; i < 8; i++) {
+    for (u8 i = 0; i < 8; i++) {
         if (JOY1 & 1) {
             controller |= mask;
         }

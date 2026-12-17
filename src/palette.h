@@ -1,9 +1,9 @@
 #ifndef PALETTE_H
 #define PALETTE_H
 
-#include <stdint.h>
 #include <nes.h>
 #include "lib/nes.h"
+#include <nestype.h>
 
 #define PALETTE_SIZE 32
 
@@ -22,7 +22,7 @@
     PPU_ADDR = 0x10;
 
 typedef struct {
-    uint8_t colors[PALETTE_SIZE];
+    u8 colors[PALETTE_SIZE];
 } Palette;
 
 extern volatile Palette current_palette;
@@ -33,13 +33,13 @@ extern volatile Palette current_palette;
 #define PALETTE_FADE_OUT    0x08
 
 typedef union{
-    uint8_t flags;
+    u8 flags;
     struct {
-        uint8_t update_bg  : 1;
-        uint8_t update_spr : 1;
-        uint8_t fade_in    : 1;
-        uint8_t fade_out   : 1;
-        uint8_t reserved   : 4;
+        u8 update_bg  : 1;
+        u8 update_spr : 1;
+        u8 fade_in    : 1;
+        u8 fade_out   : 1;
+        u8 reserved   : 4;
     };
 } PaletteFlag;
 
@@ -54,8 +54,8 @@ void palette_load(const Palette *palette);
 void palette_update(void);
 void spr_palette_update(void);
 void bg_palette_update(void);
-uint8_t palette_get_color(uint8_t index);
-void palette_set_color_packet(uint8_t index, uint8_t *packet);
+u8 palette_get_color(u8 index);
+void palette_set_color_packet(u8 index, u8 *packet);
 
 #define PALETTE_SET_COLOR(index, color)         \
     do {                                        \

@@ -1,20 +1,20 @@
 #ifndef METATILE_H
 #define METATILE_H
 
-#include <stdint.h>
+#include <nestype.h>
 #include "tile.h"
 
 extern const metatile_properties_t metatile_properties[];
 extern const metatile_graphics_t metatile_graphics[];
-extern const uint8_t DEBUG_map[];
+extern const u8 DEBUG_map[];
 
 void load_screen(void);
 
-static inline uint8_t map_read(uint8_t *index, uint8_t *ended) {
+static inline u8 map_read(uint8_t *index, uint8_t *ended) {
     if (*ended)
         return 0;
 
-    uint8_t id = DEBUG_map[*index];
+    u8 id = DEBUG_map[*index];
 
     if (id == 0xFF) {
         *ended = 1;

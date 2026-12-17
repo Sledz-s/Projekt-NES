@@ -1,14 +1,15 @@
-#include <stdint.h>
 #include "mapper.h"
 #include "graphics/graphic.h"
 
-volatile uint8_t mmc3_previous_bank = 0;
-volatile uint8_t mmc3_current_bank = 0;
+#include <nestype.h>
+
+volatile u8 mmc3_previous_bank = 0;
+volatile u8 mmc3_current_bank = 0;
 
 volatile union MMC3_bank_select_t MMC3_bank_select;
 volatile union MMC3_bank_data_t MMC3_bank_data;
 
-void setup_mmc3_scanline_irq(uint8_t scanline) {
+void setup_mmc3_scanline_irq(u8 scanline) {
     MMC3_IRQ_DISABLE = 0;
     MMC3_IRQ_LATCH = scanline;   
     MMC3_IRQ_RELOAD = 0;         

@@ -1,9 +1,9 @@
 #ifndef TILE_H
 #define TILE_H
 
-#include <stdint.h>
+#include <nestype.h>
 
-typedef enum: uint8_t {
+typedef enum: u8 {
     COLLISION_NONE = 0,
     COLLISION_SOLID,
 
@@ -17,10 +17,10 @@ typedef enum: uint8_t {
 } collision_t;
 
 typedef struct {
-    uint8_t tiles[4];
+    u8 tiles[4];
 } metatile_graphics_t;
 
 typedef struct {
-    uint8_t collision;
+    u8 collision;
 } metatile_properties_t;
 #endif

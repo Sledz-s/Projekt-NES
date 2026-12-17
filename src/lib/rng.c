@@ -1,7 +1,8 @@
-#include <stdint.h>
 #include "rng.h"
 
-volatile rng_state_t random __attribute__((section(".zp.bss")));
+#include <nestype.h>
+
+volatile rng_state_t random zeropage;
 
 
 void init_rand(void) {

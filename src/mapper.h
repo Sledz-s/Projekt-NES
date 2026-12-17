@@ -1,14 +1,14 @@
 #ifndef MAPPER_H
 #define MAPPER_H
 
-#include <stdint.h>
+#include <nestype.h>
 
 //  ============================================================
 //                             MAPPER
 //  ============================================================
 
-extern volatile uint8_t mmc3_previous_bank;
-extern volatile uint8_t mmc3_current_bank;
+extern volatile u8 mmc3_previous_bank;
+extern volatile u8 mmc3_current_bank;
 
 void mmc3_restore_bank(void);
 void mmc3_switch_bank(void);
@@ -17,43 +17,43 @@ void mmc3_switch_bank(void);
 //                             MMC3
 //  ============================================================
 
-#define MMC3_BANK_SELECT        (*(volatile uint8_t *)0x8000)
-#define MMC3_BANK_DATA          (*(volatile uint8_t *)0x8001)
-#define MMC3_NAMETABLE_STYLE    (*(volatile uint8_t *)0xA000)
-#define MMC3_PRG_RAM_PROCECT    (*(volatile uint8_t *)0xA001)
-#define MMC3_IRQ_LATCH          (*(volatile uint8_t *)0xC000)
-#define MMC3_IRQ_RELOAD         (*(volatile uint8_t *)0xC001)
-#define MMC3_IRQ_DISABLE        (*(volatile uint8_t *)0xE000)
-#define MMC3_IRQ_ENABLE         (*(volatile uint8_t *)0xE001)
+#define MMC3_BANK_SELECT        (*(volatile u8 *)0x8000)
+#define MMC3_BANK_DATA          (*(volatile u8 *)0x8001)
+#define MMC3_NAMETABLE_STYLE    (*(volatile u8 *)0xA000)
+#define MMC3_PRG_RAM_PROCECT    (*(volatile u8 *)0xA001)
+#define MMC3_IRQ_LATCH          (*(volatile u8 *)0xC000)
+#define MMC3_IRQ_RELOAD         (*(volatile u8 *)0xC001)
+#define MMC3_IRQ_DISABLE        (*(volatile u8 *)0xE000)
+#define MMC3_IRQ_ENABLE         (*(volatile u8 *)0xE001)
 
 union MMC3_bank_select_t {
-    uint8_t value;
+    u8 value;
     struct {
-        uint8_t bank_select : 3;
-        uint8_t unused : 3;
-        uint8_t prg_mode : 1;
-        uint8_t chr_mode : 1;
+        u8 bank_select : 3;
+        u8 unused : 3;
+        u8 prg_mode : 1;
+        u8 chr_mode : 1;
     };
 };
 
 extern volatile union MMC3_bank_select_t MMC3_bank_select;
 
 union MMC3_bank_data_t {
-    uint8_t value;
+    u8 value;
     struct {
-        uint8_t bank_data : 8;
+        u8 bank_data : 8;
     } chr_1k;
     struct {
-        uint8_t bank_data : 8;
+        u8 bank_data : 8;
     } chr_2k;
     struct {
-        uint8_t bank_data : 8;
+        u8 bank_data : 8;
     } prg_8k;
 };
 
 extern volatile union MMC3_bank_data_t MMC3_bank_data;
 
-void setup_mmc3_scanline_irq(uint8_t scanline);
+void setup_mmc3_scanline_irq(u8 scanline);
 void mmc3_init(void);
 
 #endif

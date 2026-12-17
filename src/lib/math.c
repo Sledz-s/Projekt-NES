@@ -2,9 +2,9 @@
 // Generated automatically. Do not edit manually.
 // sl3DZ 2026-2027
 
-#include <stdint.h>
+#include <nestype.h> 
 
-const int8_t sin_table[256] = {
+const i8 sin_table[256] = {
        0,    3,    6,    9,   12,   16,   19,   22,   25,   28,   31,   34,   37,   40,   43,   46,
       49,   51,   54,   57,   60,   63,   65,   68,   71,   73,   76,   78,   81,   83,   85,   88,
       90,   92,   94,   96,   98,  100,  102,  104,  106,  107,  109,  111,  112,  113,  115,  116,
@@ -23,37 +23,37 @@ const int8_t sin_table[256] = {
      -49,  -46,  -43,  -40,  -37,  -34,  -31,  -28,  -25,  -22,  -19,  -16,  -12,   -9,   -6,   -3
 };
 
-const uint8_t atan2_table[33] = {
+const u8 atan2_table[33] = {
      0,  1,  3,  4,  5,  6,  8,  9, 10, 11, 12, 13, 15, 16, 17, 18,
     19, 20, 21, 22, 23, 24, 25, 25, 26, 27, 28, 29, 29, 30, 31, 31,
     32
 };
 
 
-uint8_t fast_atan2(int16_t dx, int16_t dy) {
-    uint8_t a, abs_dx, abs_dy;
+u8 fast_atan2(i16 dx, i16 dy) {
+    u8 a, abs_dx, abs_dy;
 
     if (dx == 0 && dy == 0) return 0;
 
-    uint16_t udx = (dx < 0) ? -dx : dx;
-    uint16_t udy = (dy < 0) ? -dy : dy;
+    u16 udx = (dx < 0) ? -dx : dx;
+    u16 udy = (dy < 0) ? -dy : dy;
 
     while (udx > 255 || udy > 255) {
         udx >>= 1;
         udy >>= 1;
     }
 
-    abs_dx = (uint8_t)udx;
-    abs_dy = (uint8_t)udy;
+    abs_dx = (u8)udx;
+    abs_dy = (u8)udy;
 
     if (abs_dx >= abs_dy) {
-        a = atan2_table[((uint16_t)abs_dy << 5) / abs_dx];
+        a = atan2_table[((u16)abs_dy << 5) / abs_dx];
     } else {
-        a = 64 - atan2_table[((uint16_t)abs_dx << 5) / abs_dy];
+        a = 64 - atan2_table[((u16)abs_dx << 5) / abs_dy];
     }
 
     if (dx >= 0 && dy >= 0) return a;
     if (dx < 0  && dy >= 0) return 128 - a;
     if (dx < 0  && dy < 0)  return 128 + a;
-    return (uint8_t)(256 - a);
+    return (u8)(256 - a);
 }
