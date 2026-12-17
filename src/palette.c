@@ -4,23 +4,23 @@
 
 volatile Palette current_palette;
 
-volatile PaletteFlag palette_flag = PALETTE_FLAG_NONE;
-
 const Palette palette_default = {
     .colors = {
         // BG
-        0x0F, 0x21, 0x16, 0x30,
+        0x0F, 0x21, 0x0F, 0x0F,
         0x0F, 0x12, 0x22, 0x32,
         0x0F, 0x06, 0x16, 0x26,
         0x0F, 0x09, 0x19, 0x29,
 
         // Sprites
-        0x0F, 0x16, 0x27, 0x30,
-        0x0F, 0x06, 0x17, 0x28,
+        0x0F, 0x1C, 0x27, 0x1C,
+        0x0F, 0x1C, 0x17, 0x28,
         0x0F, 0x11, 0x21, 0x31,
         0x0F, 0x09, 0x19, 0x29
     }
 };
+
+volatile PaletteFlag palette_flag;
 
 void palette_load(const Palette *palette) {
     for(uint8_t i = 0; i < PALETTE_SIZE; i++){
@@ -30,20 +30,23 @@ void palette_load(const Palette *palette) {
 
 void palette_update(void) {
     WRITE_PALETTE
-    for(uint8_t i = 0; i < PALETTE_SIZE; i++)PPU_DATA = current_palette.colors[i];
-    palette_flag = PALETTE_FLAG_NONE;
+    for(uint8_t i = 0; i < PALETTE_SIZE; i++) PPU_DATA = current_palette.colors[i];
 }
 
 void spr_palette_update(void) {
     WRITE_SPR_PALETTE
-    for(uint8_t i = 0; i < PALETTE_SIZE_HALF; i++)PPU_DATA = current_palette.colors[i];
-    palette_flag = PALETTE_FLAG_NONE;
+
+    for (uint8_t i = 0; i < PALETTE_SIZE_HALF; i++) {
+        PPU_DATA = current_palette.colors[i + 16];
+    }
+
+    palette_flag.flags &= ~PALETTE_UPDATE_SPR;
 }
 
 void bg_palette_update(void) {
     WRITE_PALETTE
-    for(uint8_t i = 0; i < PALETTE_SIZE_HALF; i++)PPU_DATA = current_palette.colors[i];
-    palette_flag = PALETTE_FLAG_NONE;
+    for(uint8_t i = 0; i < PALETTE_SIZE_HALF; i++) PPU_DATA = current_palette.colors[i];
+    palette_flag.flags &= ~PALETTE_UPDATE_BG;
 }
 
 // use it on your own risk like in ASM

@@ -16,8 +16,6 @@
     PPU_ADDR = 0x3F;  \
     PPU_ADDR = 0x00;
 
-
-
 #define WRITE_SPR_PALETTE   \
     (void)PPU_STATUS;       \
     PPU_ADDR = 0x3F;        \
@@ -29,16 +27,26 @@ typedef struct {
 
 extern volatile Palette current_palette;
 
-typedef enum : uint8_t {
-    PALETTE_FLAG_NONE,
-    PALETTE_FLAG_UPDATE,
-    PALETTE_FLAG_FADE_IN,
-    PALETTE_FLAG_FADE_OUT,
-    PALETTE_FLAG_ONLY_BG,
-    PALETTE_FLAG_ONLY_SPR
+#define PALETTE_UPDATE_BG   0x01
+#define PALETTE_UPDATE_SPR  0x02
+#define PALETTE_FADE_IN     0x04
+#define PALETTE_FADE_OUT    0x08
+
+typedef union{
+    uint8_t flags;
+    struct {
+        uint8_t update_bg  : 1;
+        uint8_t update_spr : 1;
+        uint8_t fade_in    : 1;
+        uint8_t fade_out   : 1;
+        uint8_t reserved   : 4;
+    };
 } PaletteFlag;
 
+
 extern volatile PaletteFlag palette_flag;
+
+extern const Palette palette_default;
 
 void color_fade();
 

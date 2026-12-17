@@ -118,10 +118,10 @@ void Reset(void) {
     for(uint8_t i = 0; i < PALETTE_SIZE; i++) current_palette.colors[i] = palette_default.colors[i];
 
     PALETTE_SET_COLOR(0x01, 0x2A);  // BG
-    PALETTE_SET_COLOR(0x11, 0x2A);  // SPRITE
-    PALETTE_SET_COLOR(0x13, 0x2A);  // SPRITE
+    PALETTE_SET_COLOR(0x0F, 0x0F);  // BG
+    PALETTE_SET_COLOR(0x11, 0x30);
 
-    palette_flag = PALETTE_FLAG_UPDATE;
+   palette_update();
 
     // var reset
     camera_x = 0;
@@ -153,14 +153,11 @@ NMI {
     OAM_ADDR = 0;
     OAM_DMA = ((uint16_t)oam_buffer) >> 8;
 
-    if (palette_flag == PALETTE_FLAG_UPDATE) {
-        palette_update();
-    } else if (palette_flag == PALETTE_FLAG_ONLY_BG) {
-        bg_palette_update();
-    } else if (palette_flag == PALETTE_FLAG_ONLY_SPR) {
-        spr_palette_update();
-    }
+    if (palette_flag.update_bg)   bg_palette_update();
+    if (palette_flag.update_spr)  spr_palette_update();
     
+    //spr_palette_update();
+
     (void)PPU_STATUS;
     PPU_SCROLL = camera_x >> 2;
     PPU_SCROLL = camera_y >> 2;
@@ -170,6 +167,7 @@ NMI {
     
     nmi_ready = 0;
     // setup_mmc3_scanline_irq(79);
+    
     }
 }
 
@@ -305,7 +303,7 @@ void demo_update(void) {
 
         PALETTE_SET_COLOR(0x01, current_color);
 
-        palette_flag = PALETTE_FLAG_ONLY_BG;
+        palette_flag.flags |= PALETTE_UPDATE_BG;
         previous_grounded = grounded;
     }
 
@@ -334,8 +332,6 @@ int main(void) {
 
     GAME_STATE = DEMO_STATE;
 
-    palette_flag = PALETTE_FLAG_UPDATE;
-    
     while (1) {
         while (nmi_ready);
 
