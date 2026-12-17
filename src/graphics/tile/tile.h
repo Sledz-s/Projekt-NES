@@ -18,8 +18,9 @@ typedef enum: uint8_t {
 
 typedef struct {
     uint8_t tiles[4];
-    uint8_t palette;
-    collision_t collision;
-} metatile_t;
+} metatile_graphics_t;
 
+typedef struct {
+    uint8_t collision;
+} metatile_properties_t;
 #endif

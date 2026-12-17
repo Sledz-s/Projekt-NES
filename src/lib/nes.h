@@ -2,7 +2,6 @@
 #define NES_H
 
 #include <stdint.h>
-#include "stdnes.h"
 
 // Zero Page
 #define ZERO_PAGE_START ((volatile uint8_t*)0x0000)

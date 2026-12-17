@@ -1,15 +1,14 @@
 #include <stdint.h>
 #include <nes.h>
 #include "lib/stdnes.h"
-#include "lib/main.h"
+#include "main.h"
 
 #include "mapper.h"
 #include "palette.h"
 #include "graphics/graphic.h"
+#include "graphics/tile/metatile.h"
 
 #include "lib/rng.h" 
-
-// #include "graphics/tile/metatile.h"
 
 //  ===================================================
 //                      zero page
@@ -81,12 +80,6 @@ inline void ppu_wait_vblank_poll(void) {
     while (!(PPU_STATUS & 0x80));
 }
 
-void ppu_set_address(uint16_t address) {
-    (void)PPU_STATUS;
-    PPU_ADDR = (uint8_t)(address >> 8);
-    PPU_ADDR = (uint8_t)address;
-}
-
 void ppu_clear_nametable(void) {
     ppu_set_address(0x2000);
     for (uint16_t i = 0; i < 1024; i++) {
@@ -119,13 +112,15 @@ void Reset(void) {
     MMC3_IRQ_DISABLE = 0;
 
     ppu_clear_nametable();
-    ppu_draw_test_tile();
+    load_screen();
 
     // DEBUG
-    for(uint8_t i = 0; i < PALETTE_SIZE; i++) current_palette.colors[i] = 0x0F;
+    for(uint8_t i = 0; i < PALETTE_SIZE; i++) current_palette.colors[i] = palette_default.colors[i];
 
     PALETTE_SET_COLOR(0x01, 0x2A);  // BG
-    PALETTE_SET_COLOR(0x11, 0x21);  // SPRITE
+    PALETTE_SET_COLOR(0x11, 0x2A);  // SPRITE
+    PALETTE_SET_COLOR(0x13, 0x2A);  // SPRITE
+
     palette_flag = PALETTE_FLAG_UPDATE;
 
     // var reset
@@ -144,6 +139,7 @@ void Reset(void) {
 
     player_x_speed = 0;
 
+    graphics_chr_set_mode(0);
     graphics_chr_set_bank_1k(0, 0);
 
     init_rand();
@@ -161,6 +157,8 @@ NMI {
         palette_update();
     } else if (palette_flag == PALETTE_FLAG_ONLY_BG) {
         bg_palette_update();
+    } else if (palette_flag == PALETTE_FLAG_ONLY_SPR) {
+        spr_palette_update();
     }
     
     (void)PPU_STATUS;
@@ -336,6 +334,8 @@ int main(void) {
 
     GAME_STATE = DEMO_STATE;
 
+    palette_flag = PALETTE_FLAG_UPDATE;
+    
     while (1) {
         while (nmi_ready);
 
