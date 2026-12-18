@@ -1,31 +1,31 @@
 [
 {
   "directory": "/mnt/d169bdf4-1bb1-426d-bcf6-c9d82c00e4d8/Robocze/Wiz/NES/Testowy_Projekt/build",
-  "command": "/mnt/d169bdf4-1bb1-426d-bcf6-c9d82c00e4d8/Robocze/llvm_mos/bin/mos-nes-mmc3-clang  -I/mnt/d169bdf4-1bb1-426d-bcf6-c9d82c00e4d8/Robocze/Wiz/NES/Testowy_Projekt -I/mnt/d169bdf4-1bb1-426d-bcf6-c9d82c00e4d8/Robocze/Wiz/NES/Testowy_Projekt/src/lib -Os -DNDEBUG -flto -o CMakeFiles/rom.nes.dir/src/main.c.obj -c /mnt/d169bdf4-1bb1-426d-bcf6-c9d82c00e4d8/Robocze/Wiz/NES/Testowy_Projekt/src/main.c",
+  "command": "/mnt/d169bdf4-1bb1-426d-bcf6-c9d82c00e4d8/Robocze/llvm_mos/bin/mos-nes-mmc3-clang  -I/mnt/d169bdf4-1bb1-426d-bcf6-c9d82c00e4d8/Robocze/Wiz/NES/Testowy_Projekt -I/mnt/d169bdf4-1bb1-426d-bcf6-c9d82c00e4d8/Robocze/Wiz/NES/Testowy_Projekt/src/lib -Os -DNDEBUG -std=gnu23 -flto -o CMakeFiles/rom.nes.dir/src/main.c.obj -c /mnt/d169bdf4-1bb1-426d-bcf6-c9d82c00e4d8/Robocze/Wiz/NES/Testowy_Projekt/src/main.c",
   "file": "/mnt/d169bdf4-1bb1-426d-bcf6-c9d82c00e4d8/Robocze/Wiz/NES/Testowy_Projekt/src/main.c",
   "output": "CMakeFiles/rom.nes.dir/src/main.c.obj"
 },
 {
   "directory": "/mnt/d169bdf4-1bb1-426d-bcf6-c9d82c00e4d8/Robocze/Wiz/NES/Testowy_Projekt/build",
-  "command": "/mnt/d169bdf4-1bb1-426d-bcf6-c9d82c00e4d8/Robocze/llvm_mos/bin/mos-nes-mmc3-clang  -I/mnt/d169bdf4-1bb1-426d-bcf6-c9d82c00e4d8/Robocze/Wiz/NES/Testowy_Projekt -I/mnt/d169bdf4-1bb1-426d-bcf6-c9d82c00e4d8/Robocze/Wiz/NES/Testowy_Projekt/src/lib -Os -DNDEBUG -flto -o CMakeFiles/rom.nes.dir/src/graphics/chr/chr_page_0.c.obj -c /mnt/d169bdf4-1bb1-426d-bcf6-c9d82c00e4d8/Robocze/Wiz/NES/Testowy_Projekt/src/graphics/chr/chr_page_0.c",
+  "command": "/mnt/d169bdf4-1bb1-426d-bcf6-c9d82c00e4d8/Robocze/llvm_mos/bin/mos-nes-mmc3-clang  -I/mnt/d169bdf4-1bb1-426d-bcf6-c9d82c00e4d8/Robocze/Wiz/NES/Testowy_Projekt -I/mnt/d169bdf4-1bb1-426d-bcf6-c9d82c00e4d8/Robocze/Wiz/NES/Testowy_Projekt/src/lib -Os -DNDEBUG -std=gnu23 -flto -o CMakeFiles/rom.nes.dir/src/graphics/chr/chr_page_0.c.obj -c /mnt/d169bdf4-1bb1-426d-bcf6-c9d82c00e4d8/Robocze/Wiz/NES/Testowy_Projekt/src/graphics/chr/chr_page_0.c",
   "file": "/mnt/d169bdf4-1bb1-426d-bcf6-c9d82c00e4d8/Robocze/Wiz/NES/Testowy_Projekt/src/graphics/chr/chr_page_0.c",
   "output": "CMakeFiles/rom.nes.dir/src/graphics/chr/chr_page_0.c.obj"
 },
 {
   "directory": "/mnt/d169bdf4-1bb1-426d-bcf6-c9d82c00e4d8/Robocze/Wiz/NES/Testowy_Projekt/build",
-  "command": "/mnt/d169bdf4-1bb1-426d-bcf6-c9d82c00e4d8/Robocze/llvm_mos/bin/mos-nes-mmc3-clang  -I/mnt/d169bdf4-1bb1-426d-bcf6-c9d82c00e4d8/Robocze/Wiz/NES/Testowy_Projekt -I/mnt/d169bdf4-1bb1-426d-bcf6-c9d82c00e4d8/Robocze/Wiz/NES/Testowy_Projekt/src/lib -Os -DNDEBUG -flto -o CMakeFiles/rom.nes.dir/src/graphics/chr/chr_page_1.c.obj -c /mnt/d169bdf4-1bb1-426d-bcf6-c9d82c00e4d8/Robocze/Wiz/NES/Testowy_Projekt/src/graphics/chr/chr_page_1.c",
+  "command": "/mnt/d169bdf4-1bb1-426d-bcf6-c9d82c00e4d8/Robocze/llvm_mos/bin/mos-nes-mmc3-clang  -I/mnt/d169bdf4-1bb1-426d-bcf6-c9d82c00e4d8/Robocze/Wiz/NES/Testowy_Projekt -I/mnt/d169bdf4-1bb1-426d-bcf6-c9d82c00e4d8/Robocze/Wiz/NES/Testowy_Projekt/src/lib -Os -DNDEBUG -std=gnu23 -flto -o CMakeFiles/rom.nes.dir/src/graphics/chr/chr_page_1.c.obj -c /mnt/d169bdf4-1bb1-426d-bcf6-c9d82c00e4d8/Robocze/Wiz/NES/Testowy_Projekt/src/graphics/chr/chr_page_1.c",
   "file": "/mnt/d169bdf4-1bb1-426d-bcf6-c9d82c00e4d8/Robocze/Wiz/NES/Testowy_Projekt/src/graphics/chr/chr_page_1.c",
   "output": "CMakeFiles/rom.nes.dir/src/graphics/chr/chr_page_1.c.obj"
 },
 {
   "directory": "/mnt/d169bdf4-1bb1-426d-bcf6-c9d82c00e4d8/Robocze/Wiz/NES/Testowy_Projekt/build",
-  "command": "/mnt/d169bdf4-1bb1-426d-bcf6-c9d82c00e4d8/Robocze/llvm_mos/bin/mos-nes-mmc3-clang  -I/mnt/d169bdf4-1bb1-426d-bcf6-c9d82c00e4d8/Robocze/Wiz/NES/Testowy_Projekt -I/mnt/d169bdf4-1bb1-426d-bcf6-c9d82c00e4d8/Robocze/Wiz/NES/Testowy_Projekt/src/lib -Os -DNDEBUG -flto -o CMakeFiles/rom.nes.dir/src/graphics/tile/metatile.c.obj -c /mnt/d169bdf4-1bb1-426d-bcf6-c9d82c00e4d8/Robocze/Wiz/NES/Testowy_Projekt/src/graphics/tile/metatile.c",
+  "command": "/mnt/d169bdf4-1bb1-426d-bcf6-c9d82c00e4d8/Robocze/llvm_mos/bin/mos-nes-mmc3-clang  -I/mnt/d169bdf4-1bb1-426d-bcf6-c9d82c00e4d8/Robocze/Wiz/NES/Testowy_Projekt -I/mnt/d169bdf4-1bb1-426d-bcf6-c9d82c00e4d8/Robocze/Wiz/NES/Testowy_Projekt/src/lib -Os -DNDEBUG -std=gnu23 -flto -o CMakeFiles/rom.nes.dir/src/graphics/tile/metatile.c.obj -c /mnt/d169bdf4-1bb1-426d-bcf6-c9d82c00e4d8/Robocze/Wiz/NES/Testowy_Projekt/src/graphics/tile/metatile.c",
   "file": "/mnt/d169bdf4-1bb1-426d-bcf6-c9d82c00e4d8/Robocze/Wiz/NES/Testowy_Projekt/src/graphics/tile/metatile.c",
   "output": "CMakeFiles/rom.nes.dir/src/graphics/tile/metatile.c.obj"
 },
 {
   "directory": "/mnt/d169bdf4-1bb1-426d-bcf6-c9d82c00e4d8/Robocze/Wiz/NES/Testowy_Projekt/build",
-  "command": "/mnt/d169bdf4-1bb1-426d-bcf6-c9d82c00e4d8/Robocze/llvm_mos/bin/mos-nes-mmc3-clang  -I/mnt/d169bdf4-1bb1-426d-bcf6-c9d82c00e4d8/Robocze/Wiz/NES/Testowy_Projekt -I/mnt/d169bdf4-1bb1-426d-bcf6-c9d82c00e4d8/Robocze/Wiz/NES/Testowy_Projekt/src/lib -Os -DNDEBUG -flto -o CMakeFiles/rom.nes.dir/src/graphics/graphic.c.obj -c /mnt/d169bdf4-1bb1-426d-bcf6-c9d82c00e4d8/Robocze/Wiz/NES/Testowy_Projekt/src/graphics/graphic.c",
+  "command": "/mnt/d169bdf4-1bb1-426d-bcf6-c9d82c00e4d8/Robocze/llvm_mos/bin/mos-nes-mmc3-clang  -I/mnt/d169bdf4-1bb1-426d-bcf6-c9d82c00e4d8/Robocze/Wiz/NES/Testowy_Projekt -I/mnt/d169bdf4-1bb1-426d-bcf6-c9d82c00e4d8/Robocze/Wiz/NES/Testowy_Projekt/src/lib -Os -DNDEBUG -std=gnu23 -flto -o CMakeFiles/rom.nes.dir/src/graphics/graphic.c.obj -c /mnt/d169bdf4-1bb1-426d-bcf6-c9d82c00e4d8/Robocze/Wiz/NES/Testowy_Projekt/src/graphics/graphic.c",
   "file": "/mnt/d169bdf4-1bb1-426d-bcf6-c9d82c00e4d8/Robocze/Wiz/NES/Testowy_Projekt/src/graphics/graphic.c",
   "output": "CMakeFiles/rom.nes.dir/src/graphics/graphic.c.obj"
 },
@@ -43,31 +43,31 @@
 },
 {
   "directory": "/mnt/d169bdf4-1bb1-426d-bcf6-c9d82c00e4d8/Robocze/Wiz/NES/Testowy_Projekt/build",
-  "command": "/mnt/d169bdf4-1bb1-426d-bcf6-c9d82c00e4d8/Robocze/llvm_mos/bin/mos-nes-mmc3-clang  -I/mnt/d169bdf4-1bb1-426d-bcf6-c9d82c00e4d8/Robocze/Wiz/NES/Testowy_Projekt -I/mnt/d169bdf4-1bb1-426d-bcf6-c9d82c00e4d8/Robocze/Wiz/NES/Testowy_Projekt/src/lib -Os -DNDEBUG -flto -o CMakeFiles/rom.nes.dir/src/mapper.c.obj -c /mnt/d169bdf4-1bb1-426d-bcf6-c9d82c00e4d8/Robocze/Wiz/NES/Testowy_Projekt/src/mapper.c",
+  "command": "/mnt/d169bdf4-1bb1-426d-bcf6-c9d82c00e4d8/Robocze/llvm_mos/bin/mos-nes-mmc3-clang  -I/mnt/d169bdf4-1bb1-426d-bcf6-c9d82c00e4d8/Robocze/Wiz/NES/Testowy_Projekt -I/mnt/d169bdf4-1bb1-426d-bcf6-c9d82c00e4d8/Robocze/Wiz/NES/Testowy_Projekt/src/lib -Os -DNDEBUG -std=gnu23 -flto -o CMakeFiles/rom.nes.dir/src/mapper.c.obj -c /mnt/d169bdf4-1bb1-426d-bcf6-c9d82c00e4d8/Robocze/Wiz/NES/Testowy_Projekt/src/mapper.c",
   "file": "/mnt/d169bdf4-1bb1-426d-bcf6-c9d82c00e4d8/Robocze/Wiz/NES/Testowy_Projekt/src/mapper.c",
   "output": "CMakeFiles/rom.nes.dir/src/mapper.c.obj"
 },
 {
   "directory": "/mnt/d169bdf4-1bb1-426d-bcf6-c9d82c00e4d8/Robocze/Wiz/NES/Testowy_Projekt/build",
-  "command": "/mnt/d169bdf4-1bb1-426d-bcf6-c9d82c00e4d8/Robocze/llvm_mos/bin/mos-nes-mmc3-clang  -I/mnt/d169bdf4-1bb1-426d-bcf6-c9d82c00e4d8/Robocze/Wiz/NES/Testowy_Projekt -I/mnt/d169bdf4-1bb1-426d-bcf6-c9d82c00e4d8/Robocze/Wiz/NES/Testowy_Projekt/src/lib -Os -DNDEBUG -flto -o CMakeFiles/rom.nes.dir/src/palette.c.obj -c /mnt/d169bdf4-1bb1-426d-bcf6-c9d82c00e4d8/Robocze/Wiz/NES/Testowy_Projekt/src/palette.c",
+  "command": "/mnt/d169bdf4-1bb1-426d-bcf6-c9d82c00e4d8/Robocze/llvm_mos/bin/mos-nes-mmc3-clang  -I/mnt/d169bdf4-1bb1-426d-bcf6-c9d82c00e4d8/Robocze/Wiz/NES/Testowy_Projekt -I/mnt/d169bdf4-1bb1-426d-bcf6-c9d82c00e4d8/Robocze/Wiz/NES/Testowy_Projekt/src/lib -Os -DNDEBUG -std=gnu23 -flto -o CMakeFiles/rom.nes.dir/src/palette.c.obj -c /mnt/d169bdf4-1bb1-426d-bcf6-c9d82c00e4d8/Robocze/Wiz/NES/Testowy_Projekt/src/palette.c",
   "file": "/mnt/d169bdf4-1bb1-426d-bcf6-c9d82c00e4d8/Robocze/Wiz/NES/Testowy_Projekt/src/palette.c",
   "output": "CMakeFiles/rom.nes.dir/src/palette.c.obj"
 },
 {
   "directory": "/mnt/d169bdf4-1bb1-426d-bcf6-c9d82c00e4d8/Robocze/Wiz/NES/Testowy_Projekt/build",
-  "command": "/mnt/d169bdf4-1bb1-426d-bcf6-c9d82c00e4d8/Robocze/llvm_mos/bin/mos-nes-mmc3-clang  -I/mnt/d169bdf4-1bb1-426d-bcf6-c9d82c00e4d8/Robocze/Wiz/NES/Testowy_Projekt -I/mnt/d169bdf4-1bb1-426d-bcf6-c9d82c00e4d8/Robocze/Wiz/NES/Testowy_Projekt/src/lib -Os -DNDEBUG -flto -o CMakeFiles/rom.nes.dir/src/lib/math.c.obj -c /mnt/d169bdf4-1bb1-426d-bcf6-c9d82c00e4d8/Robocze/Wiz/NES/Testowy_Projekt/src/lib/math.c",
+  "command": "/mnt/d169bdf4-1bb1-426d-bcf6-c9d82c00e4d8/Robocze/llvm_mos/bin/mos-nes-mmc3-clang  -I/mnt/d169bdf4-1bb1-426d-bcf6-c9d82c00e4d8/Robocze/Wiz/NES/Testowy_Projekt -I/mnt/d169bdf4-1bb1-426d-bcf6-c9d82c00e4d8/Robocze/Wiz/NES/Testowy_Projekt/src/lib -Os -DNDEBUG -std=gnu23 -flto -o CMakeFiles/rom.nes.dir/src/lib/math.c.obj -c /mnt/d169bdf4-1bb1-426d-bcf6-c9d82c00e4d8/Robocze/Wiz/NES/Testowy_Projekt/src/lib/math.c",
   "file": "/mnt/d169bdf4-1bb1-426d-bcf6-c9d82c00e4d8/Robocze/Wiz/NES/Testowy_Projekt/src/lib/math.c",
   "output": "CMakeFiles/rom.nes.dir/src/lib/math.c.obj"
 },
 {
   "directory": "/mnt/d169bdf4-1bb1-426d-bcf6-c9d82c00e4d8/Robocze/Wiz/NES/Testowy_Projekt/build",
-  "command": "/mnt/d169bdf4-1bb1-426d-bcf6-c9d82c00e4d8/Robocze/llvm_mos/bin/mos-nes-mmc3-clang  -I/mnt/d169bdf4-1bb1-426d-bcf6-c9d82c00e4d8/Robocze/Wiz/NES/Testowy_Projekt -I/mnt/d169bdf4-1bb1-426d-bcf6-c9d82c00e4d8/Robocze/Wiz/NES/Testowy_Projekt/src/lib -Os -DNDEBUG -flto -o CMakeFiles/rom.nes.dir/src/lib/stdnes.c.obj -c /mnt/d169bdf4-1bb1-426d-bcf6-c9d82c00e4d8/Robocze/Wiz/NES/Testowy_Projekt/src/lib/stdnes.c",
+  "command": "/mnt/d169bdf4-1bb1-426d-bcf6-c9d82c00e4d8/Robocze/llvm_mos/bin/mos-nes-mmc3-clang  -I/mnt/d169bdf4-1bb1-426d-bcf6-c9d82c00e4d8/Robocze/Wiz/NES/Testowy_Projekt -I/mnt/d169bdf4-1bb1-426d-bcf6-c9d82c00e4d8/Robocze/Wiz/NES/Testowy_Projekt/src/lib -Os -DNDEBUG -std=gnu23 -flto -o CMakeFiles/rom.nes.dir/src/lib/stdnes.c.obj -c /mnt/d169bdf4-1bb1-426d-bcf6-c9d82c00e4d8/Robocze/Wiz/NES/Testowy_Projekt/src/lib/stdnes.c",
   "file": "/mnt/d169bdf4-1bb1-426d-bcf6-c9d82c00e4d8/Robocze/Wiz/NES/Testowy_Projekt/src/lib/stdnes.c",
   "output": "CMakeFiles/rom.nes.dir/src/lib/stdnes.c.obj"
 },
 {
   "directory": "/mnt/d169bdf4-1bb1-426d-bcf6-c9d82c00e4d8/Robocze/Wiz/NES/Testowy_Projekt/build",
-  "command": "/mnt/d169bdf4-1bb1-426d-bcf6-c9d82c00e4d8/Robocze/llvm_mos/bin/mos-nes-mmc3-clang  -I/mnt/d169bdf4-1bb1-426d-bcf6-c9d82c00e4d8/Robocze/Wiz/NES/Testowy_Projekt -I/mnt/d169bdf4-1bb1-426d-bcf6-c9d82c00e4d8/Robocze/Wiz/NES/Testowy_Projekt/src/lib -Os -DNDEBUG -flto -o CMakeFiles/rom.nes.dir/src/lib/rng.c.obj -c /mnt/d169bdf4-1bb1-426d-bcf6-c9d82c00e4d8/Robocze/Wiz/NES/Testowy_Projekt/src/lib/rng.c",
+  "command": "/mnt/d169bdf4-1bb1-426d-bcf6-c9d82c00e4d8/Robocze/llvm_mos/bin/mos-nes-mmc3-clang  -I/mnt/d169bdf4-1bb1-426d-bcf6-c9d82c00e4d8/Robocze/Wiz/NES/Testowy_Projekt -I/mnt/d169bdf4-1bb1-426d-bcf6-c9d82c00e4d8/Robocze/Wiz/NES/Testowy_Projekt/src/lib -Os -DNDEBUG -std=gnu23 -flto -o CMakeFiles/rom.nes.dir/src/lib/rng.c.obj -c /mnt/d169bdf4-1bb1-426d-bcf6-c9d82c00e4d8/Robocze/Wiz/NES/Testowy_Projekt/src/lib/rng.c",
   "file": "/mnt/d169bdf4-1bb1-426d-bcf6-c9d82c00e4d8/Robocze/Wiz/NES/Testowy_Projekt/src/lib/rng.c",
   "output": "CMakeFiles/rom.nes.dir/src/lib/rng.c.obj"
 }

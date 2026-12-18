@@ -8,6 +8,8 @@ find_package(llvm-mos-sdk REQUIRED)
 
 project(nes_llvm_project C ASM)
 
+set(CMAKE_C_STANDARD 23)
+
 # ======================================================
 # SOURCE FILES
 # ======================================================

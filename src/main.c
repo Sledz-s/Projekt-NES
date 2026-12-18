@@ -113,7 +113,7 @@ void Reset(void) {
     // DEBUG
     for(u8 i = 0; i < PALETTE_SIZE; i++) current_palette.colors[i] = palette_default.colors[i];
 
-    PALETTE_SET_COLOR(0x01, 0x2A);  // BG
+    PALETTE_SET_COLOR(0x03, 0x2A);  // BG
     PALETTE_SET_COLOR(0x0F, 0x0F);  // BG
     PALETTE_SET_COLOR(0x11, 0x30);
 
@@ -151,8 +151,6 @@ NMI {
 
     if (palette_flag.update_bg)   bg_palette_update();
     if (palette_flag.update_spr)  spr_palette_update();
-    
-    //spr_palette_update();
 
     (void)PPU_STATUS;
     PPU_SCROLL = camera_x >> 2;
@@ -297,7 +295,7 @@ void demo_update(void) {
 
         current_color = grounded ? 0x2B : 0x2A;
 
-        PALETTE_SET_COLOR(0x01, current_color);
+        PALETTE_SET_COLOR(0x03, current_color);
 
         palette_flag.flags |= PALETTE_UPDATE_BG;
         previous_grounded = grounded;
