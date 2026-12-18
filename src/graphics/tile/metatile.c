@@ -5,19 +5,19 @@
 #include <stdint.h>
 
 // test
-const metatile_graphics_t metatile_graphics[] = {
+const metatile_graphics_t metatile_graphics[] PRG_0 = {
     {{0, 0, 0, 0}},
     {{1, 1, 1, 1}},
     {{2, 4, 3, 5}},
 };
 
-const metatile_properties_t metatile_properties[] = {
+const metatile_properties_t metatile_properties[] PRG_0 = {
     {0},
     {0},
     {0}
 };
 
-const u8 DEBUG_map[] = {
+const u8 DEBUG_map[] PRG_0 = {
     0x00, 0x00, 0x00, 0x00,
     0x00, 0x01, 0x02, 0x00,
     0x00, 0x02, 0x01, 0x00,

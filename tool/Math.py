@@ -12,7 +12,7 @@ SIN_NAME    =   "const i8 sin_table[256]"
 def generate_sin_table() -> str:
     TABLE_SIZE = 256
 
-    table_content = SIN_NAME + " = {\n"
+    table_content = SIN_NAME + "PRG_0 = {\n"
 
     sin_values = []
     for i in range(TABLE_SIZE):
@@ -33,7 +33,7 @@ def generate_sin_table() -> str:
 def generate_atan2() -> str:
     TABLE_SIZE = 33
 
-    table_content = ATAN2_NAME + " = {\n"
+    table_content = ATAN2_NAME + "PRG_0 = {\n"
 
     atan2_array = []
     for i in range(TABLE_SIZE):

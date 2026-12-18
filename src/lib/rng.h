@@ -11,7 +11,7 @@ typedef union {
     };
 } rng_state_t;
 
-extern volatile rng_state_t random __attribute__((section(".zp.bss")));
+extern volatile rng_state_t random zeropage;
 
 void init_rand(void);
 void rng(void);

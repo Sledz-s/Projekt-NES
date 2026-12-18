@@ -5,7 +5,7 @@
 
 volatile Palette current_palette;
 
-const Palette palette_default = {
+const Palette palette_default PRG_0 = {
     .colors = {
         // BG
         0x0F, 0x21, 0x0F, 0x0F,

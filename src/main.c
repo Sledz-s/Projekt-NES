@@ -42,7 +42,7 @@ u8 oam_used = 0;
 u8 oam_buffer[256] __attribute__((aligned(256)));
 sprite_data_t *oam = (sprite_data_t *)oam_buffer;
 
-const sprite_data_t metasprite[] = {
+const sprite_data_t metasprite[] PRG_0 = {
     {.x=0, .y=0, .attribute=0, .tile_ID=0x02},
     {.x=0, .y=8, .attribute=0, .tile_ID=0x03},
     {.x=8, .y=0, .attribute=0, .tile_ID=0x04},
@@ -87,12 +87,6 @@ void ppu_clear_nametable(void) {
     for (u16 i = 0; i < 1024; i++) {
         PPU_DATA = 0;
     }
-}
-
-void ppu_draw_test_tile(void) {
-    u16 address = 0x2000 + TILE_Y * 32 + TILE_X;
-    ppu_set_address(address);
-    PPU_DATA = 1;
 }
 
 void oam_clear(void) {
